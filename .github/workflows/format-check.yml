@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   format-check:
-    uses: apursley2012/github-standards/.github/workflows/format-check.yml@v1
+    uses: apursley2012/github-standards/.github/workflows/format-check.yml@v1 
