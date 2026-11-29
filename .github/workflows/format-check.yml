@@ -1,0 +1,13 @@
+name: Formatting check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  format-check:
+    uses: apursley2012/github-standards/.github/workflows/format-check.yml@v1
