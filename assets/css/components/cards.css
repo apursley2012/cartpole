@@ -1,0 +1,227 @@
+/*                                                                              
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /cards.css                                                            *
+ * Purpose: Defines reusable card presentation across the site.                *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+ */                                                                             
+
+.formula-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--night);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+}
+
+.formula-card span {
+  display: block;
+  font-size: var(--text-caption);
+  letter-spacing: 0.15em;
+  font-weight: 950;
+  color: var(--cyan);
+}
+
+.formula-card small {
+  color: #aeb7d0;
+}
+
+.formula-card code {
+  background: #0b1020;
+  color: var(--lime);
+  border: 1px solid #3b4569;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  overflow: auto;
+}
+
+.article-shell {
+  position: relative;
+  width: 85%;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+@media (max-width: 700px) {
+  .article-shell {
+    width: 92%;
+    padding-inline: 0;
+  }
+}
+
+.article-card {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 32px;
+  padding: clamp(1.4rem, 5vw, 4rem);
+  box-shadow: 16px 16px 0 var(--ink);
+  overflow: hidden;
+}
+
+.article-card:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 13px;
+  background: linear-gradient(
+    90deg,
+    var(--coral) 0 20%,
+    var(--cyan) 20% 40%,
+    var(--lime) 40% 60%,
+    var(--violet) 60% 80%,
+    var(--yellow) 80%
+    );
+}
+
+.article-card h1 {
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+  max-width: 13ch;
+  margin-top: 1.5rem;
+}
+
+.article-card h2 {
+  margin-top: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.045em;
+}
+
+.article-card h3 {
+  font-size: 1.35rem;
+  margin-top: 1.5rem;
+}
+
+.article-card p,
+.article-card li {
+  line-height: 1.8;
+  color: #4f586f;
+}
+
+.article-card .lead {
+  font-size: 1.2rem;
+}
+
+.article-card code,
+.article-card pre {
+  background: var(--night);
+  color: var(--lime);
+  border-radius: 12px;
+}
+
+.article-card code {
+  padding: 0.2rem 0.45rem;
+}
+
+.article-card pre {
+  padding: 1rem;
+  overflow: auto;
+}
+
+.article-card table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+
+.article-card th,
+.article-card td {
+  padding: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.article-card th {
+  background: var(--violet);
+}
+
+.article-actions {
+  display: flex;
+  width: 100%;
+  align-content: center;
+  justify-content: left;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.article-actions a {
+  text-decoration: none;
+  background: var(--lime);
+  /* Default color (applies to the 2nd button) */
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-weight: 900;
+  box-shadow: var(--hard-shadow-sm);
+}
+
+/* Second button color */
+.article-actions a:first-child {
+  background: var(--cyan);
+}
+
+
+/* First button hover color */
+.article-actions a:hover {
+  background: var(--violet); 
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Second button hover color  */
+.article-actions a:nth-child(2):hover {
+  background: var(--coral); 
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+
+/* 1st button: Cyan at rest, Purple (--violet) on hover */
+html body .article-actions.home-primary-actions a:nth-child(1) {
+  text-decoration: none;
+  background: var(--cyan);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-weight: 900;
+  box-shadow: var(--hard-shadow-sm);
+}
+
+html body .article-actions.home-primary-actions a:nth-child(1):hover {
+  background: var(--violet);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* 2nd button: White (--paper) at rest, Yellow on hover */
+html body .article-actions.home-primary-actions a:nth-child(2) {
+  background: var(--coral); /* Or #ffffff if --paper is off-white */
+}
+
+html body .article-actions.home-primary-actions a:nth-child(2):hover {
+  background: var(--yellow);
+}
+
+/* 3rd button: Lime at rest, Purple (--violet) on hover */
+html body .article-actions.home-primary-actions a:nth-child(3) {
+  background: var(--lime);
+}
+
+html body .article-actions.home-primary-actions a:nth-child(3):hover {
+  background: var(--blue);
+}

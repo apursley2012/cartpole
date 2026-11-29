@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--                                                                            
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /case-study.html                                                      *
+ * Purpose: Presents the technical case study and implementation decisions.    *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+-->
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="Alysha Pursley" name="author">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Read the CartPole DQN case study covering architecture, browser simulation boundaries, deterministic validation, engineering choices, and source provenance." name="description">
+  <title>CartPole DQN Engineering Case Study | Balance Lab</title>
+  
+  <meta content="#171d36" name="theme-color">
+  <meta content="strict-origin-when-cross-origin" name="referrer">
+  
+  <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components/brand.css">
+  <link rel="stylesheet" href="./assets/css/components/content.css">
+  <link rel="stylesheet" href="./assets/css/components/cards.css">
+  <link rel="stylesheet" href="./assets/css/components/header.css">
+  <link rel="stylesheet" href="./assets/css/components/navigation.css">
+  <link rel="stylesheet" href="./assets/css/components/footer.css">
+  <link rel="stylesheet" href="./assets/css/components/accessibility.css">
+  <link rel="stylesheet" href="./assets/css/pages/case-study.css">
+</head>
+
+<body class="page-case-study">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header data-site-header="">
+    <noscript>
+      <nav aria-label="Primary navigation fallback">
+        <a href="./index.html">Home</a>
+        <a href="./demo.html">Live Demo</a>
+        <a href="./case-study.html">Case Study</a>
+        <a href="./articles.html">Articles</a>
+        <a href="./project-record.html">Development Record</a>
+      </nav>
+    </noscript>
+  </header>
+  <!--
+    ============================================================================
+    Main project documentation content
+    ============================================================================
+    -->
+  <main class="article-shell" id="main-content" tabindex="-1">
+    <article class="article-card">
+      <p class="eyebrow">Case Study</p>
+      <h1>Making Deep Q-Learning Visible in the Browser</h1>
+      <p class="lead">I built CartPole Balance Lab to make the learning mechanics easier to inspect. The browser demo shows the agent’s changing state, chosen actions, exploration rate, replay memory, episode scores, and manual controls. The original Python notebook remains available as the separate training implementation.</p>
+      <h2>The problem</h2>
+      <p>A notebook can contain the complete training loop and still be difficult to understand at a glance. CartPole depends on four continuously changing observations, two possible actions, delayed consequences, and repeated training updates. I wanted the public interface to expose those pieces without pretending that GitHub Pages can execute Python, Gym, or Keras.</p>
+      <p>The original Python training workflow captures the process in code. I also wanted visitors to see the system respond, inspect the changing measurements, and understand why the agent sometimes explores instead of taking its highest-valued action.</p>
+      <p>The result is CartPole Balance Lab: a self-contained browser simulation, a separate Python/Jupyter implementation, and a set of articles that explain the engineering behind both. The browser demo is an independent JavaScript implementation; it does not run the Python notebook or reproduce its training results. That distinction is important to the integrity of the project.</p>
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>An interactive environment:</strong> a canvas-rendered cart and pole, using CartPole-style physics, with a visible score and live observation values.</li>
+        <li><strong>A JavaScript learning agent:</strong> a four-input, two-hidden-layer, two-output value network, epsilon-greedy action selection, replay memory, and two explicitly separated training paths.</li>
+        <li><strong>A usable control surface:</strong> continuous training, single-episode execution, pause, reset, training-log controls, and manual left/right input.</li>
+        <li><strong>A portfolio-ready explanation:</strong> a landing page, technical articles, a development record, and clear distinctions between implemented features and conceptual comparisons.</li>
+      </ul>
+      <h2>Requirements I preserved</h2>
+      <p>I kept the main behavior and settings from the original CartPole DQN project while making the learning process visible in the browser:</p>
+      <ul>
+        <li>CartPole-v1 dynamics with four observations: cart position, cart velocity, pole angle, and pole angular velocity.</li>
+        <li>Two actions: applying force to move the cart left or right.</li>
+        <li>A DQN with four inputs, two hidden layers of 24 ReLU units each, and a linear output with two Q-values.</li>
+        <li>The documented training settings: discount factor (<code>gamma</code>) <code>0.95</code>, learning rate <code>0.001</code>, replay capacity <code>1,000,000</code>, batch size <code>20</code>, initial epsilon <code>1.0</code>, epsilon minimum <code>0.01</code>, and epsilon decay multiplier <code>0.995</code>.</li>
+        <li>Experience replay and epsilon-greedy action selection so the relationship between exploration and learning remains visible.</li>
+        <li>The browser agent’s established default training behavior, with source attribution for the MIT-licensed DQN starter and CartPole environment references.</li>
+      </ul>
+      <h2>Browser architecture</h2>
+      <p>I organized the browser application by responsibility rather than putting the entire simulation into one page. <code>cartpole-env.js</code> owns physics, reset, reward, and termination; <code>dqn-agent.js</code> owns action selection, network predictions, and learning; <code>replay-buffer.js</code> owns bounded experience storage; and <code>config.js</code> centralizes the constants. <code>app.js</code> coordinates the animation loop, controls, rendering, chart, and displayed metrics. Shared site components handle navigation, branding, and the footer.</p>
+      <p>HTML provides semantic page content, CSS lives in external shared and page-specific stylesheets, and JavaScript handles behavior. Browser-ready bundles are included so the site can be opened locally without a development server. That convenience comes with a maintenance trade-off: edits to the JavaScript source require regenerating the bundles; CSS edits do not require a build step.</p>
+      <div class="code-window" aria-label="Browser CartPole module structure">
+        <div class="editor-bar">
+          <span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span>
+          <strong>assets/js/</strong>
+          <span>MODULES</span>
+        </div>
+        <pre class="code-editor"><code>config.js          shared model and environment constants
+cartpole-env.js    CartPole physics and terminal-state handling
+replay-buffer.js   fixed-capacity circular replay memory
+dqn-agent.js       action selection, replay, and network updates
+app.js             controls, rendering, metrics, and page events</code></pre>
+      </div>
+      <h2>Simulation logic and the state model</h2>
+      <p>The primary objective in the CartPole environment is to keep the pole balanced upright for as long as possible. This is achieved by applying discrete forces to the cart, moving it either left or right in response to the current state. The agent must make real-time decisions to correct the pole's angle and maintain balance throughout each episode.</p>
+      <p>The browser environment distinguishes physical failure (<code>terminated</code>) from the step limit (<code>truncated</code>) while also returning a combined <code>terminal</code> flag for the agent. The reward is <code>-1</code> for an early terminal failure and <code>1</code> otherwise. That is a project-specific training rule, not a claim that the default Gymnasium reward is always negative on failure.</p>
+      <div class="code-window">
+        <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>cartpole-env.js · episode boundary</strong><span>JAVASCRIPT</span></div>
+        <pre class="code-editor"><code>const terminated =
+  Math.abs(this.state[0]) &gt; this.xThreshold ||
+  Math.abs(this.state[2]) &gt; this.thetaThresholdRadians;
+const truncated = this.steps &gt;= this.maxSteps;
+const terminal = terminated || truncated;
+
+return {
+  state: [...this.state],
+  reward: terminal &amp;&amp; this.steps &lt; this.maxSteps ? -1 : 1,
+  terminal,
+  terminated,
+  truncated,
+  score: this.steps,
+};</code></pre>
+      </div>
+      <h2>Termination and validation</h2>
+      <p>The environment still returns the combined <code>terminal</code> value used by the application, but it also distinguishes <code>terminated</code> (the pole or cart crosses a physical threshold) from <code>truncated</code> (the episode reaches its step limit). Keeping all three values makes the reason an episode ended clearer without breaking the existing training loop.</p>
+      <p>The environment rejects unsupported actions with a descriptive <code>RangeError</code> instead of silently treating an invalid input as a left move. This is covered by the automated tests.</p>
+      <h2>Why the browser agent keeps a compatibility mode</h2>
+      <p>The neural network used in the code consists of two hidden layers with 24 units each and ReLU activation functions. The output layer provides a Q-value for each possible action, given the current state input. The input layer accepts the four state variables, transforming them through the network to estimate expected rewards.</p>
+      <p>The default browser training mode is named <code>legacy</code>. It preserves the earlier demonstration behavior: replay samples with replacement, targets use the active network, temporal-difference errors are clipped, and updates affect the second hidden layer and output layer—not the first hidden layer. I retained that behavior for compatibility instead of silently describing it as conventional full-network backpropagation.</p>
+      <p>A separate, opt-in <code>full-backprop</code> mode updates all three weight layers, samples unique transitions within each batch, and uses a periodically synchronized target network. The public interface constructs the agent with its default configuration, so the displayed demo uses <code>legacy</code>; the alternative mode is available in source but is not presented as a user-selectable control.</p>
+      <div class="callout"><strong>Engineering tradeoff:</strong> Preserving the existing browser-learning behavior matters more here than changing the agent simply to use a different implementation. The compatibility decision is documented and regression-tested.</div>
+      <h2>Replay memory and performance</h2>
+      <p>The earlier browser demo stored experiences in an array and used <code>shift()</code> to remove the oldest entry. At a replay capacity of one million experiences, shifting the remaining array items adds unnecessary work. I replaced that storage with a fixed-capacity circular buffer. When it reaches capacity, a new experience overwrites the oldest one without moving every other item. The change preserves the replay memory’s intended behavior while reducing the cost of removing old experiences.</p>
+      <h2>State management: one source of truth for the simulation</h2>
+      <p>The environment owns the current physical state and step count. The agent owns network weights, replay memory, exploration rate, and training counters. The application coordinator keeps the active state snapshot, completed episode scores, current episode number, and flags for continuous training, one-episode training, and manual control. The interface is updated from those values each animation frame.</p>
+      <p>This division avoids treating the text on screen as application state. Reset creates a fresh agent, clears score history, and resets the environment; clearing the log only removes log entries. Switching to manual mode stops automated training and resets the environment, while manual moves advance physics without adding training experiences.</p>
+      <h2>Visual design: a technical interface that is still approachable</h2>
+      <p>I used a consistent editorial visual language across the site: strong headings, restrained body typography, outlined panels, high-contrast controls, and recurring yellow numbered markers. The live demo puts the animated system beside its metrics so visitors can connect motion with numerical state. The articles use a wider reading rhythm and code-window treatments so technical detail is readable without overwhelming the primary experience.</p>
+      <p>The score chart is intentionally lightweight: it draws recent completed-episode scores on a canvas rather than introducing a charting dependency. This keeps the site self-contained, although a canvas chart is less inherently accessible than an HTML data table and is not a substitute for a detailed evaluation report.</p>
+      <h2>Interface and accessibility</h2>
+      <p>The site uses a skip link, semantic headings, native buttons, and visible text labels. The mode buttons expose their selected state with <code>aria-pressed</code>; manual controls are hidden when inactive. Keyboard users can operate the interface through buttons, and left/right arrow shortcuts work in manual mode without intercepting keys when focus is on a link, button, or editable field.</p>
+      <p>These choices improve keyboard and screen-reader usability, but they do not prove conformance to a particular WCAG level. Canvas motion and a canvas chart need special consideration; the nearby textual metrics provide some information independently of the graphics, but they are not a full equivalent of every visual detail.</p>
+      <p>The training log uses <code>aria-live="polite"</code> to announce new messages, and the CSS includes <code>prefers-reduced-motion</code> handling. Manual mode supports both on-screen force buttons and the left and right arrow keys. Shared styles are kept separate from page-specific styles so each visual change has a predictable place in the code.</p>
+      <h2>Testing strategy</h2>
+      <p>The project is structured so the environment, agent, replay buffer, and interface behavior can be inspected independently. Relevant checks include action validation, reset and termination behavior, replay capacity and sampling, control-state transitions, local asset references, JavaScript syntax, and consistency between source modules and browser-ready bundles.</p>
+      <p>I distinguish source-level checks from evidence of model quality. A successful syntax check or working control does not establish that the agent reliably solves CartPole. Training is stochastic, and meaningful performance claims require repeatable runs, fixed evaluation conditions, and reporting across multiple seeds. The project does not present an invented benchmark score or claim a completed accessibility audit.</p>
+      <p>The automated checks focus on behavior that can be verified consistently: environment reset and termination, invalid actions, replay-buffer capacity and sampling, DQN output shape, preservation of the first-layer weights in legacy training, the opt-in full-backpropagation path, required DOM hooks, stylesheet ordering, and static file references. The deployment checks also verify links and relative resource paths. This approach avoids a test that requires the randomly initialized agent to reach a particular score, since learning results can vary between runs.</p>
+      <h2>Technical trade-offs and what the project demonstrates</h2>
+      <ul>
+        <li><strong>Standalone delivery over framework complexity:</strong> plain HTML, CSS, canvas, and JavaScript make the work easy to inspect and run locally, at the cost of maintaining generated browser bundles.</li>
+        <li><strong>Transparent compatibility over silent behavioral changes:</strong> the default learning path is labeled accurately; a more complete backpropagation path is isolated rather than substituted without explanation.</li>
+        <li><strong>Visibility over a black-box result:</strong> state, exploration, memory, and episode history are shown together, even though the extra interface work is not necessary for the agent itself.</li>
+        <li><strong>Implementation clarity over benchmark claims:</strong> the browser demo communicates how learning works while remaining distinct from the original Python training workflow.</li>
+      </ul>
+      <p>For someone evaluating my engineering work, this project demonstrates how I translate an algorithm into an interactive product, divide complex behavior into maintainable modules, preserve implementation boundaries, and explain limitations instead of overstating results. It brings together frontend interaction design, numerical simulation, application state, technical writing, and deliberate trade-off analysis.</p>
+      <h2>Runtime boundaries</h2>
+      <p>The public website runs as static HTML, CSS, and JavaScript on GitHub Pages. GitHub Pages cannot execute the project’s Python notebook, Gymnasium environment, or TensorFlow/Keras training code. The browser uses its own JavaScript simulation and DQN, so the website does not represent a live Python training session.</p>
+      <p>The original Python and Jupyter exercise is maintained separately in <code>Original/</code>. It uses Gymnasium, TensorFlow/Keras, NumPy, and Matplotlib and includes its score logger at <code>Original/scores/score_logger.py</code>. The DQN and score-logger starter lineage and the Gym/Gymnasium environment references are credited in <code>THIRD_PARTY_NOTICES.md</code>.</p>
+    </article>
+  </main>
+  <footer data-site-footer=""></footer>
+  
+  <script defer src="./assets/js/offline-shell.js"></script>
+</body>
+
+</html>

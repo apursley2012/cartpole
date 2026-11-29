@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--                                                                            
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /reinforce-a2c-cartpole.html                                          *
+ * Purpose: Compares DQN, REINFORCE and A2C reinforcement learning.            *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+-->                                                                             
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="Alysha Pursley" name="author"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="Compare DQN, REINFORCE, and Advantage Actor-Critic for CartPole, including how each method chooses actions, learns from rewards, and represents value or policy." name="description"/>
+    <title>Understanding REINFORCE and A2C in the CartPole Problem | CartPole Balance Lab</title>
+    <meta content="#171d36" name="theme-color"/>
+    <meta content="strict-origin-when-cross-origin" name="referrer"/>
+    <meta content="Alysha Pursley" property="article:author"/>
+    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+    <link href="./assets/css/tokens.css" rel="stylesheet"/>
+    <link href="./assets/css/base.css" rel="stylesheet"/>
+    <link href="./assets/css/components/brand.css" rel="stylesheet"/>
+    <link href="./assets/css/components/content.css" rel="stylesheet"/>
+    <link href="./assets/css/components/cards.css" rel="stylesheet"/>
+    <link href="./assets/css/components/header.css" rel="stylesheet"/>
+    <link href="./assets/css/components/navigation.css" rel="stylesheet"/>
+    <link href="./assets/css/components/footer.css" rel="stylesheet"/>
+    <link href="./assets/css/components/accessibility.css" rel="stylesheet"/>
+  </head>
+  <body class="page-rl-comparison">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header data-site-header="">
+      <noscript>
+        <nav aria-label="Primary navigation fallback">
+          <a href="./index.html">Home</a>
+          <a href="./demo.html">Live Demo</a>
+          <a href="./case-study.html">Case Study</a>
+          <a href="./articles.html">Articles</a>
+          <a href="./project-record.html">Development Record</a>
+        </nav>
+      </noscript>
+    </header>
+    <!--
+    ============================================================================
+    Main project documentation content
+    ============================================================================
+    -->
+    <main class="article-shell" id="main-content" tabindex="-1">
+      <article class="article-card">
+        <p><a href="./articles.html">← All articles</a>
+        </p>
+
+        <h1>Understanding REINFORCE and A2C in the CartPole Problem</h1>
+
+        <h2>Reinforcement Learning Methods</h2>
+        <p>The CartPole environment has four state values and two possible actions. DQN, REINFORCE, and A2C use this information differently. DQN estimates action values, REINFORCE learns a policy based on episode returns, and A2C uses a policy together with an estimate of state value.</p>
+        <p>The project implements a DQN-based browser agent and a separate Python DQN workflow. REINFORCE and A2C are discussed here as conceptual alternatives; the website does not train or benchmark either one.</p>
+        <h2>Deep Q-Network (DQN)</h2>
+        <p>The CartPole solution is implemented using the Deep Q-Network (DQN) algorithm, which integrates Q-learning with deep learning. Instead of storing Q-values in a table, DQN uses a neural network to estimate the Q-values for each action given a particular state. This approach allows for generalization across continuous or high-dimensional state spaces.</p>
+        <p>For a nonterminal transition, the one-step target is the immediate reward plus gamma times the largest predicted next-state value. The original Python implementation uses Keras to fit the network to these targets. The browser demo uses a JavaScript network with a compatibility training mode by default, so its update details are not identical to the Python implementation.</p>
+        <div class="code-window">
+          <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>Original/cartpole.py · nonterminal target</strong><span>PYTHON</span>
+          </div><pre class="code-editor"><code>next_q_values = self.model.predict(next_state, verbose=0)[0]
+q_update = reward + GAMMA * np.amax(next_q_values)</code></pre></div>
+        <p>Because CartPole has only two possible actions, the DQN can compare their estimated Q-values directly. However, training still depends on exploration, experience replay, and how the network updates its predictions.</p>
+        <h2>REINFORCE</h2>
+        <p>The REINFORCE algorithm is a Monte Carlo method used in policy-based reinforcement learning that directly optimizes the agent’s behavior through gradient ascent. In environments like CartPole, the agent attempts to keep a pole balanced by moving a cart left or right, and rewards are given for maintaining balance over time. Rather than estimating action values like Q-learning, REINFORCE trains a parameterized policy that outputs a probability distribution over actions and then updates it based on the total return of each episode (Yoon, 2018). Since updates only happen after full episodes, it provides a clearer demonstration of how feedback is tied to overall performance rather than immediate consequences.</p>
+        <p>The central idea is to increase the log-probability of actions weighted by their observed return. In an elementary implementation, the training signal arrives after the episode finishes. This makes the algorithm conceptually direct, but the return can be noisy: an action may receive credit or blame partly because of later decisions or chance.</p>
+        <div class="code-window">
+          <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>REINFORCE · illustrative pseudocode</strong><span>PSEUDOCODE</span>
+          </div><pre class="code-editor"><code>for each episode:
+    collect (state, action, reward) transitions
+    calculate discounted return for each step
+    for each recorded action:
+        increase log_probability(action) weighted by return
+    update policy parameters</code></pre></div>
+        <p>A baseline can reduce variance without changing the underlying policy-gradient idea, but plain REINFORCE does not require a learned critic. This is one reason it makes a useful teaching comparison with actor-critic methods.</p>
+        <h2>Advantage Actor-Critic (A2C)</h2>
+        <p>The Advantage Actor-Critic (A2C) algorithm improves on REINFORCE by using both a policy network (actor) and a value function network (critic) to train the agent more efficiently. Unlike REINFORCE, which waits until the end of an episode to make updates, A2C updates both networks at every step, which allows it to learn faster and respond more effectively to changes in the environment. The key innovation is the advantage function, which tells the agent how much better or worse an action was compared to what the critic expected (GeeksforGeeks, 2023). This helps reduce variance and makes the policy updates more stable.</p>
+        <p>A common one-step temporal-difference advantage is the reward plus the discounted next-state value minus the current-state value. At a true terminal state, the next-state bootstrap term is omitted. Implementations may instead use multi-step returns and batched or synchronized environment rollouts; A2C does not universally update after every individual step.</p>
+        <div class="code-window">
+          <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>A2C · illustrative one-step advantage</strong><span>PSEUDOCODE</span>
+          </div><pre class="code-editor"><code>next_value = 0 if terminated else V(next_state)
+advantage = reward + gamma * next_value - V(state)
+
+update_actor_using(advantage)
+update_critic_toward(reward + gamma * next_value)</code></pre></div>
+        <p>Compared with unmodified REINFORCE, the critic can reduce the variance of the policy update, but it introduces another learned estimate that can be inaccurate. The actor and critic must be trained together, and the quality of the value baseline matters.</p>
+        <h2>Comparison of the Algorithms</h2>
+        <ul>
+          <li><strong>DQN:</strong> predicts action values; usually learns from replayed transitions; a good match for small discrete action sets.</li>
+          <li><strong>REINFORCE:</strong> predicts action probabilities; typically waits for completed episodes; simple conceptually but often high variance.</li>
+          <li><strong>A2C:</strong> predicts action probabilities and state values; can use bootstrapped, multi-step updates; introduces critic complexity in exchange for a more informative learning signal.</li>
+        </ul>
+        <p>These are architectural differences, not a universal performance ranking. Training stability, sample efficiency, and final scores depend on hyperparameters, implementation details, random seeds, compute budgets, and evaluation protocol. A fair comparison would hold the environment and evaluation conditions constant and report repeated runs rather than one impressive episode.</p>
+        <h2>Why My Project Uses DQN</h2>
+        <p>I used DQN because it was the algorithm in my original Python CartPole project. For the browser version, I wanted visitors to be able to see the cart move, track episode scores, and observe how exploration and replay memory change during training.</p>
+        <p>I also studied REINFORCE and A2C as different ways to solve the same CartPole problem. These approaches helped me understand the difference between learning action values and learning a policy.</p>
+        <h2>Evaluating the Algorithms</h2>
+        <p>An empirical comparison would require independent implementations of all three algorithms, consistent reward and termination handling, documented seeds, equal or clearly disclosed training budgets, and evaluation episodes with an explicit policy for exploration. Learning curves should include variation across runs, not only a best score.</p>
+        <p>None of those comparative results is claimed here. This article explains the algorithms; the <a href="./demo.html">interactive demo</a> shows the DQN-based project, the <a href="./dqn-cartpole.html">DQN article</a> explains its learning loop, and the <a href="./case-study.html">case study</a> explains the engineering decisions.</p>
+      </article>
+    </main>
+    <footer data-site-footer=""></footer>
+    <script defer="" src="./assets/js/offline-shell.js"></script>
+  </body>
+</html>
+

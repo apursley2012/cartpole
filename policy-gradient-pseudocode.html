@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--                                                                            
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /policy-gradient-pseudocode.html                                      *
+ * Purpose: Documents REINFORCE and A2C algorithm steps and pseudocode.        *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+-->                                                                             
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="Alysha Pursley" name="author"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="I revisit my technical explanations of policy-gradient and actor-critic learning, including what happens during an episode and when the networks are updated." name="description"/>
+    <title>REINFORCE and A2C Algorithm Pseudocode | CartPole Balance Lab</title>
+    <meta content="#171d36" name="theme-color"/>
+    <meta content="strict-origin-when-cross-origin" name="referrer"/>
+    <meta content="Alysha Pursley" property="article:author"/>
+    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+    <link href="./assets/css/tokens.css" rel="stylesheet"/>
+    <link href="./assets/css/base.css" rel="stylesheet"/>
+    <link href="./assets/css/components/brand.css" rel="stylesheet"/>
+    <link href="./assets/css/components/content.css" rel="stylesheet"/>
+    <link href="./assets/css/components/cards.css" rel="stylesheet"/>
+    <link href="./assets/css/components/header.css" rel="stylesheet"/>
+    <link href="./assets/css/components/navigation.css" rel="stylesheet"/>
+    <link href="./assets/css/components/footer.css" rel="stylesheet"/>
+    <link href="./assets/css/components/accessibility.css" rel="stylesheet"/>
+  </head>
+  <body class="page-technical-article">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header data-site-header="">
+      <noscript>
+        <nav aria-label="Primary navigation fallback">
+          <a href="./index.html">Home</a>
+          <a href="./demo.html">Live Demo</a>
+          <a href="./case-study.html">Case Study</a>
+          <a href="./articles.html">Articles</a>
+          <a href="./project-record.html">Development Record</a>
+        </nav>
+      </noscript>
+    </header>
+    <!--
+    ============================================================================
+    Main technical article
+    ============================================================================
+    -->
+    <main class="article-shell" id="main-content" tabindex="-1">
+      <article class="article-card">
+        <nav aria-label="Article navigation" class="article-back"><a href="./articles.html">← All articles</a></nav>
+
+        <h1>REINFORCE and A2C Algorithm Pseudocode</h1>
+
+        <section class="reading-section">
+          <h2>Reflecting on the Algorithms</h2>
+          <p>Reading both the REINFORCE and Advantage Actor-Critic (A2C) articles helped solidify some important concepts in reinforcement learning. Up until this point, most of the focus had been on value-based methods like Q-learning and Deep Q-Networks (DQN), so it was eye-opening to learn how policy-based approaches solve the same types of problems from a different angle. The REINFORCE article, in particular, did an excellent job of breaking down policy gradients and showing how they function in practical applications, even though some of the math was still a little dense (Yoon, 2018). The A2C article introduced the idea of combining policy and value updates, which made it easier to see how these hybrid methods balance learning speed and stability (GeeksforGeeks, 2023).</p>
+          <p>A major difference between the two is how they handle updates. REINFORCE waits until the end of an episode to compute the total return and then updates the policy, which feels slow in comparison to A2C, where learning happens at every step. That said, REINFORCE is useful as a starting point because it clearly shows how policy gradients work without needing a value function to estimate rewards. A2C improves on that by layering in value estimates from a critic network, which helps speed up the learning process and smooth out the updates. After going through both articles, it feels like the foundation of policy-based methods makes a lot more sense, and I have a better understanding of how these methods are used to solve control problems like CartPole.</p>
+        </section>
+        <section class="reading-section">
+          <h2>REINFORCE Algorithm</h2>
+          <p>The REINFORCE algorithm is a Monte Carlo method used in policy-based reinforcement learning that directly optimizes the agent’s behavior through gradient ascent. In environments like CartPole, the agent attempts to keep a pole balanced by moving a cart left or right, and rewards are given for maintaining balance over time. Rather than estimating action values like Q-learning, REINFORCE trains a parameterized policy that outputs a probability distribution over actions and then updates it based on the total return of each episode (Yoon, 2018). Since updates only happen after full episodes, it provides a clearer demonstration of how feedback is tied to overall performance rather than immediate consequences.</p>
+          <p>During an episode, the agent interacts with the environment step by step. For each state, it samples an action based on its current policy, receives a reward, and observes the resulting state. This sequence of state-action-reward triplets is stored throughout the episode, forming the full trajectory of experience. Once the episode concludes, the algorithm calculates the total discounted return for each timestep and uses those returns to scale the policy gradient updates. This structure ensures that actions leading to higher returns are reinforced more strongly than those that did not contribute as much to success.</p>
+        </section>
+        <section class="reading-section">
+          <h2>Advantage Actor-Critic (A2C)</h2>
+          <p>The Advantage Actor-Critic (A2C) algorithm improves on REINFORCE by using both a policy network (actor) and a value function network (critic) to train the agent more efficiently. Unlike REINFORCE, which waits until the end of an episode to make updates, A2C updates both networks at every step, which allows it to learn faster and respond more effectively to changes in the environment. The key innovation is the advantage function, which tells the agent how much better or worse an action was compared to what the critic expected (GeeksforGeeks, 2023). This helps reduce variance and makes the policy updates more stable.</p>
+          <p>When applied to CartPole, A2C works by selecting an action based on the actor’s policy, observing the result, and then estimating the value of the resulting state using the critic. It then calculates the advantage using the difference between the actual reward and the expected value of the state. This advantage is used to update the actor, so it favors better-than-expected actions, while the critic is updated through regression to improve its future estimates. This dual-network approach leads to more stable and efficient training, even in simple environments.</p>
+        </section>
+        <section class="reading-section">
+          <h2>Policy Gradient vs. Value-Based Methods</h2>
+          <p>Policy gradient methods and value-based methods differ significantly in how they learn and make decisions. Value-based algorithms, such as Q-learning, focus on learning the value of each action in a given state, using this information to choose the best possible action. In contrast, policy gradient methods directly learn the policy itself without estimating values, which allows for more flexible behavior, especially in complex or continuous environments (Sutton &amp; Barto, 2014). This distinction plays a significant role in figuring out which method is best suited for a particular problem.</p>
+          <p>Actor-critic algorithms were developed to combine the flexibility of policy gradients with the stability of value-based learning. In this approach, the actor network learns the policy while the critic network evaluates the actions. This setup allows the agent to receive immediate feedback from the critic without waiting for an entire episode to complete, which speeds up learning and reduces the variance of updates. It’s a smart design that avoids the weaknesses of each method on its own and helps reinforce good actions more efficiently.</p>
+        </section>
+        <section class="reading-section">
+          <h2>Final Thoughts</h2>
+          <p>Understanding the differences between REINFORCE, A2C, and other reinforcement learning methods has helped make the bigger picture much clearer. REINFORCE lays the foundation for policy gradients by updating the policy based on full episodes, while A2C builds on that by introducing a critic that provides immediate, lower-variance feedback. Value-based methods like Q-learning focus on action values and deterministic decision-making, whereas policy gradients optimize the policy directly. Actor-critic approaches successfully combine these two ideas, creating a more balanced and effective learning process. Together, these insights show how each type of method fits into the broader reinforcement learning landscape and why A2C continues to be one of the more practical and widely used approaches for solving problems like CartPole.</p>
+        </section>
+        <section class="reading-section">
+          <h2>Pseudocode Examples</h2>
+          <p>These are illustrative expressions from my REINFORCE and A2C pseudocode, not algorithms implemented in the browser demo.</p>
+          <div class="code-window">
+            <div class="editor-bar"><strong>Algorithm pseudocode excerpts</strong><span>PSEUDOCODE</span>
+            </div><pre class="code-editor"><code>G = rewards[t] + γ * G
+returns = normalize(returns)
+advantage = r + γ * V_s_next - V_s
+actor_grad = ∇θ log πθ(a | s) * advantage
+critic_grad = ∇ϕ (Vϕ(s) - target)^2</code></pre></div>
+        </section>
+        <section class="reading-section">
+          <h2>Related Articles</h2>
+          <nav aria-label="Related articles" class="article-actions"><a href="./reinforce-a2c-cartpole.html">Compare DQN, REINFORCE, and A2C ↗</a><a href="./articles.html">Browse articles ↗</a></nav>
+        </section>
+      </article>
+    </main>
+    <footer data-site-footer=""></footer>
+    <script defer="" src="./assets/js/offline-shell.js"></script>
+  </body>
+</html>
+

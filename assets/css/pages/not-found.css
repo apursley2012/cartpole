@@ -1,0 +1,87 @@
+/*                                                                              
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /not-found.css                                                        *
+ * Purpose: Styles the matching responsive 404 error pages.                    *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+ */                                                                             
+
+.fallback-page .article-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fallback-page .article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.fallback-page .article-actions a {
+  max-width: 100%;
+}
+
+.fallback-header .fallback-brand {
+  color: #fff;
+  font-weight: 950;
+  text-decoration: none;
+  letter-spacing: -.03em;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.fallback-header .fallback-brand span {
+  color: var(--cyan);
+}
+
+.fallback-footer {
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  background: var(--night);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.fallback-footer a {
+  color: var(--cyan);
+}
+
+@media (max-width: 1040px) {
+  .fallback-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fallback-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .fallback-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    grid-template-columns: none;
+  }
+  .fallback-header nav a {
+    width: auto;
+    flex: 1 1 135px;
+  }
+  .fallback-page .article-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fallback-page .article-actions a {
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .fallback-header nav a {
+    flex-basis: 100%;
+  }
+}

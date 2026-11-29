@@ -1,0 +1,14 @@
+#*******************************************************************************
+# * CartPole Balance Lab                                                       *
+# * File: /requirements.txt                                                    *
+# * Purpose: Lists runtime dependencies for the original Python DQN.           *
+# * Author: Alysha Pursley                                                     *
+# * Copyright: (c) 2026 Alysha Pursley.                                        *
+# * License: Proprietary; see LICENSE                                          *
+# * Third-party: See THIRD_PARTY_NOTICES.md                                    *
+#*******************************************************************************
+
+gymnasium>=1.0,<2
+matplotlib>=3.8,<4
+numpy>=1.26,<3
+tensorflow>=2.16,<3

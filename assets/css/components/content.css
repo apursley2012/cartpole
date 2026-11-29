@@ -1,0 +1,487 @@
+/*                                                                              
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /content.css                                                          *
+ * Purpose: Styles shared article content, code samples, and data tables.      *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+ */                                                                             
+
+main {
+  width: 85%;
+  margin: auto;
+  padding: 0 0 5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 950;
+  color: var(--blue);
+}
+
+.eyebrow span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.code-window,
+.terminal-window {
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--hard-shadow-xl);
+  overflow: hidden;
+  color: #e8ecf8;
+  min-width: 0;
+}
+
+.code-window {
+  display: block;
+}
+/* Code examples use the complete available width, without a decorative sidebar. */
+.code-window::before {
+  content: none;
+  display: none;
+}
+
+.editor-bar,
+.terminal-bar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background: #1F224B;
+  border-bottom: 2px solid #747D9C;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-small);
+  letter-spacing: 0.04em;
+}
+
+.editor-bar strong {
+  color: #fff;
+}
+
+.editor-bar>span:last-child,
+.terminal-bar>span:last-child {
+  color: var(--cyan);
+  font-size: var(--text-micro);
+  font-weight: 850;
+}
+
+.window-dots {
+  display: flex;
+  gap: 0.42rem;
+}
+
+.window-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.window-dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.window-dots i:nth-child(3) {
+  background: var(--lime);
+}
+
+.article-card .code-editor,
+.terminal-window pre {
+  margin: 0;
+  border-radius: 0;
+  background: #424B6A;
+  color: #eef1fb;
+  padding: 1.15rem 1.2rem;
+  font: 500 0.72rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.article-card .code-editor code,
+.terminal-window pre code {
+  display: block;
+  background: #00000000;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
+}
+
+.code-editor .fn {
+  color: var(--blue);
+}
+
+.code-editor .self {
+  color: var(--coral);
+}
+
+.code-editor .const {
+  color: var(--yellow);
+}
+
+.code-editor .num {
+  color: #ff9f92;
+}
+
+.editor-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.8rem;
+  background: var(--blue);
+  color: #fff;
+  font: 700 0.6rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+
+.terminal-bar {
+  background: #171d36;
+  color: #fff;
+}
+
+.terminal-window pre {
+  min-height: 150px;
+  color: #cbd2e6;
+}
+
+.terminal-window .prompt {
+  color: var(--cyan);
+}
+
+.terminal-window .ok {
+  color: var(--lime);
+  font-weight: 900;
+}
+
+.code-window > .code-editor {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.article-card table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--hard-shadow-lg);
+  background: var(--paper);
+}
+
+.article-card thead th {
+  background: var(--violet);
+  color: var(--ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--ink);
+}
+
+.article-card th,
+.article-card td {
+  padding: 1rem;
+  border-right: 1px solid #cfd3de;
+  border-bottom: 1px solid #cfd3de;
+  vertical-align: middle;
+}
+
+.article-card th:last-child,
+.article-card td:last-child {
+  border-right: 0;
+}
+
+.article-card tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-card tbody tr:nth-child(even) td {
+  background: #f3f6ff;
+}
+
+.article-card tbody td:first-child {
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.article-card tbody td:nth-child(2) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  color: var(--blue);
+}
+/* Supporting pages switch navigation and tables to narrow-screen layouts. */
+@media (max-width:700px) {
+  main {
+    width: 92%;
+  }
+  .article-card table,
+  .article-card thead,
+  .article-card tbody,
+  .article-card tr,
+  .article-card td {
+    display: block;
+    width: 100%;
+  }
+  .article-card thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .article-card table {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #00000000;
+    overflow: visible;
+  }
+  .article-card tbody {
+    display: grid;
+    gap: 1rem;
+  }
+  .article-card tbody tr {
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: var(--hard-shadow-md);
+  }
+  .article-card tbody tr:nth-child(even) td {
+    background: #00000000;
+  }
+  .article-card tbody td {
+    display: grid;
+    grid-template-columns: minmax(90px, 0.42fr) minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+    padding: 0.75rem 0.9rem;
+    border-right: 0;
+    border-bottom: 1px solid #d7dbe5;
+    background: #00000000;
+  }
+  .article-card tbody td:last-child {
+    border-bottom: 0;
+  }
+  .article-card tbody td:before {
+    font-size: var(--text-micro);
+    line-height: 1.4;
+    font-weight: 950;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .article-card tbody td:nth-child(1):before {
+    content: "Setting";
+  }
+  .article-card tbody td:nth-child(2):before {
+    content: "Value";
+  }
+  .article-card tbody td:nth-child(3):before {
+    content: "Role";
+  }
+}
+/* Keep third-party license notices readable without horizontal page overflow. */
+.legal-license {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 1rem;
+  background: var(--paper);
+  font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Article directory uses the project's existing bordered editorial cards. */
+.article-directory h1 {
+  max-width: 16ch;
+  font-size: clamp(3rem, 7vw, 6rem);
+  overflow-wrap: break-word;
+}
+.article-directory > .lead {
+  max-width: 70ch;
+}
+.reading-directory-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.25rem;
+  padding-bottom: .9rem;
+  border-bottom: 3px solid var(--ink);
+}
+.article-card .reading-directory-heading p {
+  margin: 0;
+}
+.article-card .reading-directory-heading .reading-count {
+  font-weight: 950;
+  color: var(--ink);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  padding-top: 1.5rem;
+}
+.reading-tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.reading-tile:first-child {
+  grid-column: 1 / -1;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.reading-tile-top {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+}
+.reading-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .76rem;
+  font-weight: 950;
+}
+.article-card .reading-tile .eyebrow {
+  margin: 0;
+  font-size: .7rem;
+  color: var(--ink);
+}
+.article-card .reading-tile h2 {
+  margin: 1.3rem 0 .8rem;
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+.article-card .reading-tile:first-child h2 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+.reading-tile h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.reading-tile h2 a:hover,
+.reading-tile h2 a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
+.article-card .reading-tile > p {
+  color: var(--ink);
+  max-width: 60ch;
+  margin: .3rem 0 1.6rem;
+}
+.reading-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding: .7rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.reading-link:hover {
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--lime);
+}
+
+/* Shared hover movement & shadow + first card's hover color */
+.reading-link:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--coral);
+}
+
+/* Second card (.config-violet) button hover */
+.reading-tile.config-violet .reading-link:hover {
+  background: var(--lime);
+}
+/*  Third card (.config-coral) button hover */
+.reading-tile.config-coral .reading-link:hover {
+  background: var(--cyan);
+}
+.reading-directory-note {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 3rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--night);
+}
+.article-card .reading-directory-note .eyebrow { color: var(--cyan); }
+.article-card .reading-directory-note h2 {
+  margin: .4rem 0 0;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  color: var(--paper);
+}
+.article-card .reading-directory-note > p {
+  color: #e2e5f0;
+  margin: 0;
+}
+.article-back { margin-bottom: 1.5rem; }
+.article-back a { color: var(--blue); font-weight: 900; }
+@media (max-width: 760px) {
+  .reading-grid, .reading-directory-note { grid-template-columns: 1fr; }
+  .reading-tile:first-child { grid-column: auto; }
+  .article-card .reading-tile:first-child h2 { font-size: clamp(1.65rem, 7vw, 2.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-link:hover { transform: none; }
+}
+
+.reading-tile.config-cyan { background: var(--cyan); }
+.reading-tile.config-yellow { background: var(--cyan); }
+.reading-tile.config-lime { background: var(--lime); }
+.reading-tile.config-violet { background: var(--violet); }
+.reading-tile.config-coral { background: var(--coral); }

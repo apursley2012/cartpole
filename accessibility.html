@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--                                                                            
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /accessibility.html                                                   *
+ * Purpose: Accessibility information for the static CartPole website.         *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+-->                                                                             
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="author" content="Alysha Pursley">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Accessibility information for CartPole Balance Lab, including its WCAG 2.2 AA target, keyboard support, reduced-motion behavior, and testing limitations.">
+    <meta name="theme-color" content="#171d36">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Accessibility | CartPole Balance Lab</title>
+
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/components/brand.css">
+    <link rel="stylesheet" href="./assets/css/components/content.css">
+    <link rel="stylesheet" href="./assets/css/components/cards.css">
+    <link rel="stylesheet" href="./assets/css/components/header.css">
+    <link rel="stylesheet" href="./assets/css/components/navigation.css">
+    <link rel="stylesheet" href="./assets/css/components/footer.css">
+    <link rel="stylesheet" href="./assets/css/components/accessibility.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header data-site-header=""></header>
+    <noscript>
+      <nav class="noscript-nav" aria-label="Primary navigation without JavaScript">
+        <a href="./index.html">Home</a>
+        <a href="./demo.html">Live Demo</a>
+        <a href="./case-study.html">Case Study</a>
+        <a href="./articles.html">Articles</a>
+        <a href="./project-record.html">Development Record</a>
+      </nav>
+    </noscript>
+    <main id="main-content" class="article-shell" tabindex="-1">
+      <article class="article-card">
+        <h1>Accessibility</h1>
+        <p>
+          This project is designed to target WCAG 2.2 Level AA. It uses semantic
+          landmarks, keyboard-accessible controls, visible focus states, a skip link,
+          reduced-motion support, and accessible names for the simulation canvas and
+          controls.
+        </p>
+        <p>
+          Automated source checks cannot establish complete WCAG conformance. Manual
+          screen-reader, real-device, zoom, contrast, and keyboard testing should be
+          completed on the deployed production site before making a formal conformance
+          claim.
+        </p>
+      </article>
+    </main>
+    <footer data-site-footer=""></footer>
+
+    <script defer src="./assets/js/offline-shell.js"></script>
+  </body>
+</html>

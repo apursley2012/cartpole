@@ -1,0 +1,19 @@
+/*                                                                              
+  ******************************************************************************
+ * CartPole Balance Lab                                                        *
+ * File: /case-study.css                                                       *
+ * Purpose: Provides page-specific presentation for the project case study.    *
+ * Author: Alysha Pursley                                                      *
+ * Copyright: (c) 2026 Alysha Pursley.                                         *
+ * License: Proprietary; see LICENSE                                           *
+ * Third-party: See THIRD_PARTY_NOTICES.md                                     *
+  ******************************************************************************
+ */                                                                             
+
+.article-card .callout {
+  padding: 1.25rem;
+  border: 3px solid var(--ink);
+  background: var(--cyan);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
