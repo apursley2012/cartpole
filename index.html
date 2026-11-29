@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -13,26 +13,32 @@
 
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta content="Alysha Pursley" name="author">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta content="Explore an interactive CartPole Deep Q-Learning demo, inspect agent state and training behavior, and read the technical case study and development record." name="description">
+    <meta charset="utf-8" />
+    <meta content="Alysha Pursley" name="author" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="Explore an interactive CartPole Deep Q-Learning demo, inspect agent state and training behavior, and read the technical case study and development record."
+      name="description"
+    />
     <title>Understanding CartPole | Balance Lab</title>
 
-    <meta content="#171d36" name="theme-color">
-    <meta content="strict-origin-when-cross-origin" name="referrer">
+    <meta content="#171d36" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
 
-    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy">
-    <link rel="stylesheet" href="./assets/css/tokens.css">
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/components/brand.css">
-    <link rel="stylesheet" href="./assets/css/components/content.css">
-    <link rel="stylesheet" href="./assets/css/components/cards.css">
-    <link rel="stylesheet" href="./assets/css/components/header.css">
-    <link rel="stylesheet" href="./assets/css/components/navigation.css">
-    <link rel="stylesheet" href="./assets/css/components/footer.css">
-    <link rel="stylesheet" href="./assets/css/components/accessibility.css">
-    <link rel="stylesheet" href="./assets/css/pages/index.css?v=20261122b">
+    <meta
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      http-equiv="Content-Security-Policy"
+    />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/components/brand.css" />
+    <link rel="stylesheet" href="./assets/css/components/content.css" />
+    <link rel="stylesheet" href="./assets/css/components/cards.css" />
+    <link rel="stylesheet" href="./assets/css/components/header.css" />
+    <link rel="stylesheet" href="./assets/css/components/navigation.css" />
+    <link rel="stylesheet" href="./assets/css/components/footer.css" />
+    <link rel="stylesheet" href="./assets/css/components/accessibility.css" />
+    <link rel="stylesheet" href="./assets/css/pages/index.css?v=20261122b" />
   </head>
   <body class="demo-page page-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,12 +55,19 @@
     </header>
     <main class="article-shell" id="main-content" tabindex="-1">
       <article class="article-card home-article-match">
-
         <p class="eyebrow">CartPole / Project Overview</p>
         <h1>Can an AI learn to keep a pole balanced?</h1>
-        <p class="home-lead">CartPole is a small but important challenge in reinforcement learning. A computer-controlled agent moves a cart left or right, trying to keep a pole upright. The real goal is to see whether the agent can learn from experience—not to build a physical balancing machine.</p>
+        <p class="home-lead">
+          CartPole is a small but important challenge in reinforcement learning.
+          A computer-controlled agent moves a cart left or right, trying to keep
+          a pole upright. The real goal is to see whether the agent can learn
+          from experience—not to build a physical balancing machine.
+        </p>
 
-        <nav class="article-actions home-primary-actions" aria-label="Explore CartPole">
+        <nav
+          class="article-actions home-primary-actions"
+          aria-label="Explore CartPole"
+        >
           <a href="./demo.html">Try the Live Demo ↗</a>
           <a href="./case-study.html">Read the Case Study ↗</a>
           <a href="./dqn-cartpole.html">How DQN Works ↗</a>
@@ -62,54 +75,169 @@
         <section aria-labelledby="purpose-title" class="home-section">
           <p class="eyebrow home-section-index"><span>01</span>The purpose</p>
           <h2 id="purpose-title">Why developers use CartPole</h2>
-          <p>CartPole is a standard introductory environment for testing reinforcement-learning algorithms. The problem is simple enough to understand at a glance, but an agent still has to make decisions as conditions change.</p>
-          <p>Developers use it to learn how to build agents, check whether an algorithm improves with practice, compare different approaches, and experiment with training settings. Because the task has clear rules and measurable results, it is easier to tell what an algorithm is doing.</p>
-          <div class="home-highlight"><strong>What this project demonstrates</strong><p>This project uses a Deep Q-Network (DQN) to learn the CartPole task. The browser demo lets you watch the simulation, follow the agent's decisions, and see how its performance changes over repeated attempts.</p></div>
+          <p>
+            CartPole is a standard introductory environment for testing
+            reinforcement-learning algorithms. The problem is simple enough to
+            understand at a glance, but an agent still has to make decisions as
+            conditions change.
+          </p>
+          <p>
+            Developers use it to learn how to build agents, check whether an
+            algorithm improves with practice, compare different approaches, and
+            experiment with training settings. Because the task has clear rules
+            and measurable results, it is easier to tell what an algorithm is
+            doing.
+          </p>
+          <div class="home-highlight">
+            <strong>What this project demonstrates</strong>
+            <p>
+              This project uses a Deep Q-Network (DQN) to learn the CartPole
+              task. The browser demo lets you watch the simulation, follow the
+              agent's decisions, and see how its performance changes over
+              repeated attempts.
+            </p>
+          </div>
         </section>
         <section aria-labelledby="process-title" class="home-section">
           <p class="eyebrow home-section-index"><span>02</span>The process</p>
           <h2 id="process-title">How CartPole is used</h2>
           <ol class="home-steps">
-            <li><strong>Observe.</strong> The simulation reports the cart's position and speed, plus the pole's angle and rotation speed.</li>
-            <li><strong>Act.</strong> The agent chooses to push the cart left or right.</li>
-            <li><strong>Receive feedback.</strong> The agent earns a reward for each step it keeps the episode going.</li>
-            <li><strong>Try again.</strong> An episode ends when the pole tilts too far, the cart moves out of range, or the time limit is reached. The environment resets, and training continues.</li>
+            <li>
+              <strong>Observe.</strong> The simulation reports the cart's
+              position and speed, plus the pole's angle and rotation speed.
+            </li>
+            <li>
+              <strong>Act.</strong> The agent chooses to push the cart left or
+              right.
+            </li>
+            <li>
+              <strong>Receive feedback.</strong> The agent earns a reward for
+              each step it keeps the episode going.
+            </li>
+            <li>
+              <strong>Try again.</strong> An episode ends when the pole tilts
+              too far, the cart moves out of range, or the time limit is
+              reached. The environment resets, and training continues.
+            </li>
           </ol>
-          <p>By comparing results across many episodes, developers can see whether the agent is learning to balance the pole for longer.</p>
+          <p>
+            By comparing results across many episodes, developers can see
+            whether the agent is learning to balance the pole for longer.
+          </p>
         </section>
         <section aria-labelledby="terms-title" class="home-section">
           <p class="eyebrow home-section-index"><span>03</span>The concepts</p>
           <h2 id="terms-title">A few terms worth knowing</h2>
           <dl class="home-definitions">
-            <div><dt>AI agent</dt><dd>The software that makes decisions. In CartPole, the agent receives measurements and chooses whether to push left or right.</dd></div>
-            <div><dt>Reinforcement learning</dt><dd>A method of training an agent through trial and error. The agent learns from the consequences of its actions and the rewards it receives.</dd></div>
-            <div><dt>Deep Q-Network (DQN)</dt><dd>A neural network that estimates the expected usefulness of each action. Those estimates, called <em>Q-values</em>, help the agent choose its next move.</dd></div>
-            <div><dt>Exploration</dt><dd>Occasionally choosing a random action instead of the agent's current best guess. This helps it discover different outcomes while learning.</dd></div>
+            <div>
+              <dt>AI agent</dt>
+              <dd>
+                The software that makes decisions. In CartPole, the agent
+                receives measurements and chooses whether to push left or right.
+              </dd>
+            </div>
+            <div>
+              <dt>Reinforcement learning</dt>
+              <dd>
+                A method of training an agent through trial and error. The agent
+                learns from the consequences of its actions and the rewards it
+                receives.
+              </dd>
+            </div>
+            <div>
+              <dt>Deep Q-Network (DQN)</dt>
+              <dd>
+                A neural network that estimates the expected usefulness of each
+                action. Those estimates, called <em>Q-values</em>, help the
+                agent choose its next move.
+              </dd>
+            </div>
+            <div>
+              <dt>Exploration</dt>
+              <dd>
+                Occasionally choosing a random action instead of the agent's
+                current best guess. This helps it discover different outcomes
+                while learning.
+              </dd>
+            </div>
           </dl>
         </section>
         <section aria-labelledby="state-title" class="home-section">
-          <p class="eyebrow home-section-index"><span>04</span>The measurements</p>
+          <p class="eyebrow home-section-index">
+            <span>04</span>The measurements
+          </p>
           <h2 id="state-title">The four state values</h2>
-          <p>The agent does not see the simulation as a picture. Instead, it receives four numerical measurements describing the cart and pole at that moment.</p>
+          <p>
+            The agent does not see the simulation as a picture. Instead, it
+            receives four numerical measurements describing the cart and pole at
+            that moment.
+          </p>
           <dl class="home-states">
-            <div><dt><span>01</span> Cart position</dt><dd>How far the cart is from the center of the track, measured in meters. The sign indicates which side it is on.</dd></div>
-            <div><dt><span>02</span> Cart velocity</dt><dd>How quickly the cart moves left or right, measured in meters per second. The sign indicates direction.</dd></div>
-            <div><dt><span>03</span> Pole angle</dt><dd>How far the pole tilts from upright. The simulation uses radians; the demo displays degrees.</dd></div>
-            <div><dt><span>04</span> Pole angular velocity</dt><dd>How quickly the pole's tilt changes, measured in radians per second. The sign indicates rotation direction.</dd></div>
+            <div>
+              <dt><span>01</span> Cart position</dt>
+              <dd>
+                How far the cart is from the center of the track, measured in
+                meters. The sign indicates which side it is on.
+              </dd>
+            </div>
+            <div>
+              <dt><span>02</span> Cart velocity</dt>
+              <dd>
+                How quickly the cart moves left or right, measured in meters per
+                second. The sign indicates direction.
+              </dd>
+            </div>
+            <div>
+              <dt><span>03</span> Pole angle</dt>
+              <dd>
+                How far the pole tilts from upright. The simulation uses
+                radians; the demo displays degrees.
+              </dd>
+            </div>
+            <div>
+              <dt><span>04</span> Pole angular velocity</dt>
+              <dd>
+                How quickly the pole's tilt changes, measured in radians per
+                second. The sign indicates rotation direction.
+              </dd>
+            </div>
           </dl>
         </section>
         <section aria-labelledby="demo-title" class="home-section">
           <p class="eyebrow home-section-index"><span>05</span>The live demo</p>
           <h2 id="demo-title">What you'll see when you run it</h2>
-          <p>In the demo, you can watch a single attempt or start continuous training. Each attempt is called an <strong>episode</strong>. Its <strong>score</strong> shows how many steps the agent managed before the episode ended.</p>
-          <p><strong>Replay memory</strong> stores past experiences that the DQN uses during training. The <strong>exploration rate</strong> shows the probability of choosing a random action instead of following the network's current estimates. Scores may improve over time, but learning is not always steady.</p>
-          <p>For a more technical explanation of the algorithm, see <a href="./dqn-cartpole.html">how the DQN learns</a>.</p>
+          <p>
+            In the demo, you can watch a single attempt or start continuous
+            training. Each attempt is called an <strong>episode</strong>. Its
+            <strong>score</strong> shows how many steps the agent managed before
+            the episode ended.
+          </p>
+          <p>
+            <strong>Replay memory</strong> stores past experiences that the DQN
+            uses during training. The <strong>exploration rate</strong> shows
+            the probability of choosing a random action instead of following the
+            network's current estimates. Scores may improve over time, but
+            learning is not always steady.
+          </p>
+          <p>
+            For a more technical explanation of the algorithm, see
+            <a href="./dqn-cartpole.html">how the DQN learns</a>.
+          </p>
         </section>
         <section class="home-end-cta" aria-labelledby="cta-title">
           <p class="eyebrow">Ready to explore?</p>
           <h2 id="cta-title">See the learning process in action.</h2>
-          <p>Start the simulation, watch the cart respond, and follow the results as the agent practices.</p>
-          <div class="home-actions"><a class="home-button home-button-primary" href="./demo.html">Launch the live demo <span aria-hidden="true">↗</span></a><a class="home-button home-button-outline" href="./case-study.html">Explore the case study <span aria-hidden="true">↗</span></a></div>
+          <p>
+            Start the simulation, watch the cart respond, and follow the results
+            as the agent practices.
+          </p>
+          <div class="home-actions">
+            <a class="home-button home-button-primary" href="./demo.html"
+              >Launch the live demo <span aria-hidden="true">↗</span></a
+            ><a class="home-button home-button-outline" href="./case-study.html"
+              >Explore the case study <span aria-hidden="true">↗</span></a
+            >
+          </div>
         </section>
       </article>
     </main>

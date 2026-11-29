@@ -31,7 +31,7 @@
 }
 
 .hero:after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -62,7 +62,7 @@
 }
 
 .hero h1 span:after {
-  content: "";
+  content: '';
   position: absolute;
   left: 2%;
   right: -5%;
@@ -173,7 +173,9 @@
   border: 3px solid var(--ink);
   border-radius: 32px;
   padding: 1.2rem;
-  box-shadow: 16px 16px 0 var(--cyan), 19px 19px 0 var(--ink);
+  box-shadow:
+    16px 16px 0 var(--cyan),
+    19px 19px 0 var(--ink);
   transform: rotate(1.2deg);
 }
 
@@ -206,16 +208,17 @@
 
 .machine-display:before,
 .machine-display:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(#54D8E526 1px, #00000000 1px),
-  linear-gradient(90deg, #54D8E526 1px, #00000000 1px);
+  background-image:
+    linear-gradient(#54d8e526 1px, #00000000 1px),
+    linear-gradient(90deg, #54d8e526 1px, #00000000 1px);
   background-size: 24px 24px;
 }
 
 .machine-display:after {
-  background: radial-gradient(circle, #00000000 45%, #11172BD1);
+  background: radial-gradient(circle, #00000000 45%, #11172bd1);
 }
 
 .machine-display p {
@@ -309,7 +312,7 @@
 
 .stage-shell {
   margin-top: 5rem;
-  background: #1F224B;
+  background: #1f224b;
   border: 3px solid var(--ink);
   border-radius: 34px;
   overflow: hidden;
@@ -324,7 +327,7 @@
   padding: 1rem 1.2rem;
   background: var(--night-2);
   color: #fff;
-  border-bottom: 3px solid #747D9C;
+  border-bottom: 3px solid #747d9c;
 }
 
 .stage-title-wrap,
@@ -361,7 +364,9 @@
   height: 0.9rem;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 0 0.35rem #C9F45B1F, 0 0 18px var(--lime);
+  box-shadow:
+    0 0 0 0.35rem #c9f45b1f,
+    0 0 18px var(--lime);
 }
 
 .mode-switch {
@@ -393,7 +398,7 @@
   display: grid;
   grid-template-columns: 68px minmax(0, 1fr) 68px;
   align-items: stretch;
-  background: #424B6A;
+  background: #424b6a;
   padding: 1rem;
 }
 
@@ -405,7 +410,7 @@
 }
 
 .canvas-frame:before {
-  content: "BALANCE FIELD / LIVE PHYSICS";
+  content: 'BALANCE FIELD / LIVE PHYSICS';
   position: absolute;
   left: 1rem;
   top: 1rem;
@@ -413,7 +418,7 @@
   font-size: var(--text-micro);
   letter-spacing: 0.16em;
   font-weight: 950;
-  color: #11172B73;
+  color: #11172b73;
 }
 
 .cartpole-canvas {
@@ -509,20 +514,20 @@
 .state-ribbon {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #181B3B;
-  border-top: 2px solid #747D9C;
-  border-bottom: 1px solid #747D9C;
-  border-left: 1px solid #747D9C;
-  border-right: 1px solid #747D9C;
+  background: #181b3b;
+  border-top: 2px solid #747d9c;
+  border-bottom: 1px solid #747d9c;
+  border-left: 1px solid #747d9c;
+  border-right: 1px solid #747d9c;
   border-radius: 0px 0px 34px 34px;
 }
 
 .state-ribbon div {
   position: relative;
   padding: 1.15rem 1.25rem;
-  border-bottom: 1px solid #747D9C;
-  border-left: 0.5px solid #747D9C;
-  border-right: 0.5px solid #747D9C;
+  border-bottom: 1px solid #747d9c;
+  border-left: 0.5px solid #747d9c;
+  border-right: 0.5px solid #747d9c;
   overflow: hidden;
 }
 
@@ -552,7 +557,7 @@
   bottom: -20px;
   width: 70px;
   height: 70px;
-  border: 10px solid #54D8E514;
+  border: 10px solid #54d8e514;
   border-radius: 50%;
 }
 
@@ -579,7 +584,7 @@
   margin: 0.4rem 0 1.1rem;
 }
 
-.command-heading>p:last-child {
+.command-heading > p:last-child {
   line-height: 1.75;
   color: #566078;
 }
@@ -617,7 +622,7 @@
   box-shadow: var(--hard-shadow-xs);
 }
 
-.command-button>span {
+.command-button > span {
   grid-row: 1/3;
   display: grid;
   place-items: center;
@@ -736,11 +741,11 @@
 }
 
 .metric-board article:after {
-  content: "";
+  content: '';
   position: absolute;
   width: 120px;
   height: 120px;
-  border: 18px solid #11172B1A;
+  border: 18px solid #11172b1a;
   border-radius: 50%;
   right: -44px;
   bottom: -48px;
@@ -792,7 +797,7 @@
 }
 
 .metric-blue:after {
-  border-color: #FFFFFF21;
+  border-color: #ffffff21;
 }
 
 .results-grid {
@@ -812,12 +817,12 @@
 }
 
 .chart-card {
-  background: #424B6A;
+  background: #424b6a;
 }
 
 .chart-card header,
 .log-card header {
-  background: #1D2340;
+  background: #1d2340;
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -844,9 +849,9 @@
 }
 
 .chart-card canvas {
-  border-top: 2px solid #858FB1;
-  border-bottom: 2px solid #858FB1;
-  background: #424B6A;
+  border-top: 2px solid #858fb1;
+  border-bottom: 2px solid #858fb1;
+  background: #424b6a;
   display: block;
   width: 100%;
   height: auto;
@@ -857,7 +862,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.8rem 1.1rem;
-  background: #1D2340;
+  background: #1d2340;
   color: #fff;
   font-size: var(--text-micro);
   font-weight: 900;
@@ -871,7 +876,7 @@
 }
 
 .log-card {
-  background: #1D2340;
+  background: #1d2340;
   color: #fff;
 }
 
@@ -885,9 +890,9 @@
 
 .training-log {
   flex: 1;
-  border-top: 2px solid #858FB1;
-  border-bottom: 2px solid #858FB1;
-  background: #424B6A;
+  border-top: 2px solid #858fb1;
+  border-bottom: 2px solid #858fb1;
+  background: #424b6a;
   margin: 0;
   padding: 1.2rem 1.2rem 1.2rem 3.1rem;
   line-height: 1.7;
@@ -920,7 +925,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.8rem 1.1rem;
-  background: #1D2340;
+  background: #1d2340;
 }
 
 .blink-dot {
@@ -939,7 +944,7 @@
   }
 }
 
-@media (max-width:1100px) {
+@media (max-width: 1100px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -961,7 +966,7 @@
   }
 }
 
-@media (max-width:760px) {
+@media (max-width: 760px) {
   .hero {
     padding-top: 3rem;
   }
@@ -1015,14 +1020,16 @@
   }
 }
 
-@media (max-width:470px) {
+@media (max-width: 470px) {
   /* Keep the large display heading within narrow phone viewports. */
   .hero h1 {
     font-size: clamp(2.8rem, 15vw, 4rem);
     overflow-wrap: anywhere;
   }
   .hero-machine {
-    box-shadow: 8px 8px 0 var(--cyan), 11px 11px 0 var(--ink);
+    box-shadow:
+      8px 8px 0 var(--cyan),
+      11px 11px 0 var(--ink);
   }
   .state-ribbon {
     grid-template-columns: 1fr;
@@ -1053,8 +1060,8 @@
   max-width: 17ch;
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   line-height: 1.05;
-  letter-spacing: -.055em;
-  margin: .3rem 0 1.2rem;
+  letter-spacing: -0.055em;
+  margin: 0.3rem 0 1.2rem;
 }
 
 .intro-lead {
@@ -1070,9 +1077,10 @@
   margin: 1.7rem 0 2.2rem;
 }
 
-.intro-cta, .intro-secondary {
+.intro-cta,
+.intro-secondary {
   display: inline-block;
-  padding: .9rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   border: 3px solid var(--ink);
   border-radius: 12px;
   font-weight: 850;
@@ -1088,7 +1096,8 @@
   background: var(--paper);
 }
 
-.intro-cta:focus-visible, .intro-secondary:focus-visible {
+.intro-cta:focus-visible,
+.intro-secondary:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
@@ -1099,7 +1108,9 @@
   gap: 1rem;
 }
 
-.intro-grid article, .intro-state, .intro-guide {
+.intro-grid article,
+.intro-state,
+.intro-guide {
   border: 3px solid var(--ink);
   border-radius: 20px;
   padding: clamp(1.2rem, 3vw, 2rem);
@@ -1120,14 +1131,16 @@
 
 .beginner-intro h2 {
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  margin: 0 0 .8rem;
+  margin: 0 0 0.8rem;
 }
 
-.beginner-intro p, .beginner-intro dd {
+.beginner-intro p,
+.beginner-intro dd {
   line-height: 1.65;
 }
 
-.intro-state, .intro-guide {
+.intro-state,
+.intro-guide {
   margin-top: 1.2rem;
 }
 
@@ -1145,7 +1158,7 @@
 
 .intro-state dt {
   font-weight: 900;
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
 }
 
 .intro-state dd {
@@ -1153,19 +1166,21 @@
 }
 
 .intro-guide .intro-cta {
-  margin-top: .6rem;
+  margin-top: 0.6rem;
 }
 
 #live-demo {
   scroll-margin-top: 6rem;
 }
 /* All metric numbers, including exploration, share the same left edge. */
-.metric-board strong, .metric-board #epsilonValue {
+.metric-board strong,
+.metric-board #epsilonValue {
   text-align: left;
 }
 
 @media (max-width: 650px) {
-  .intro-grid, .intro-state dl {
+  .intro-grid,
+  .intro-state dl {
     grid-template-columns: minmax(0, 1fr);
   }
   .beginner-intro {
@@ -1207,7 +1222,7 @@
 
 .intro-purpose h3 {
   font-size: clamp(1.1rem, 2vw, 1.4rem);
-  margin: 1.4rem 0 .5rem;
+  margin: 1.4rem 0 0.5rem;
 }
 
 .intro-purpose p {
@@ -1215,10 +1230,12 @@
 }
 /* Keep chart labels inside the card when text is greatly enlarged on narrow screens. */
 @media (max-width: 360px) {
-  .chart-footer, .log-footer {
+  .chart-footer,
+  .log-footer {
     flex-wrap: wrap;
   }
-  .chart-footer, .log-footer span {
+  .chart-footer,
+  .log-footer span {
     overflow-wrap: anywhere;
   }
 }

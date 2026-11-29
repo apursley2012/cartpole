@@ -19,9 +19,13 @@
 function randomIndex(random, length) {
   const value = random();
 
-  if (typeof value !== "number" || !Number.isFinite(value) ||
-    value < 0 || value >= 1) {
-    throw new RangeError("Random source must return a number in [0, 1).");
+  if (
+    typeof value !== 'number' ||
+    !Number.isFinite(value) ||
+    value < 0 ||
+    value >= 1
+  ) {
+    throw new RangeError('Random source must return a number in [0, 1).');
   }
 
   return Math.floor(value * length);
@@ -35,8 +39,14 @@ export class ReplayBuffer {
 
   /** @param {number} capacity - Positive integer; invalid values throw RangeError. */
   constructor(capacity) {
-    if (!Number.isSafeInteger(capacity) || capacity <= 0 || capacity > 0xFFFFFFFF) {
-      throw new RangeError("ReplayBuffer capacity must be an integer between 1 and 4294967295.");
+    if (
+      !Number.isSafeInteger(capacity) ||
+      capacity <= 0 ||
+      capacity > 0xffffffff
+    ) {
+      throw new RangeError(
+        'ReplayBuffer capacity must be an integer between 1 and 4294967295.'
+      );
     }
 
     this.capacity = capacity;
@@ -48,9 +58,9 @@ export class ReplayBuffer {
   }
 
   /** Add an experience, overwriting the oldest entry once capacity is reached.
- * @param {*} value - Experience stored by the agent.
- * @returns {void}
- */
+   * @param {*} value - Experience stored by the agent.
+   * @returns {void}
+   */
   push(value) {
     const writeIndex = (this.#start + this.#size) % this.capacity;
 
@@ -65,8 +75,8 @@ export class ReplayBuffer {
   }
 
   /** @param {number} index - Logical oldest-first index.
- * @returns {*|undefined} Stored experience, or undefined outside the buffer.
- */
+   * @returns {*|undefined} Stored experience, or undefined outside the buffer.
+   */
   at(index) {
     if (!Number.isInteger(index) || index < 0 || index >= this.#size) {
       return undefined;
@@ -77,43 +87,44 @@ export class ReplayBuffer {
 
   // Legacy browser training samples with replacement to preserve behavior.
   /** Sample with replacement to preserve legacy replay semantics.
- * @param {number} count - Non-negative requested sample size.
- * @param {() => number} random - Random value in [0, 1).
- * @returns {Array<*>} Experiences; throws on invalid counts or empty source.
- */
+   * @param {number} count - Non-negative requested sample size.
+   * @param {() => number} random - Random value in [0, 1).
+   * @returns {Array<*>} Experiences; throws on invalid counts or empty source.
+   */
   sampleWithReplacement(count, random = Math.random) {
     if (!Number.isSafeInteger(count) || count < 0) {
-      throw new RangeError("Sample count must be a non-negative integer.");
+      throw new RangeError('Sample count must be a non-negative integer.');
     }
     if (count > 0 && this.#size === 0) {
-      throw new RangeError("Cannot sample from an empty replay buffer.");
+      throw new RangeError('Cannot sample from an empty replay buffer.');
     }
 
-    if (typeof random !== "function") {
-      throw new TypeError("Random source must be a function.");
+    if (typeof random !== 'function') {
+      throw new TypeError('Random source must be a function.');
     }
 
-    return Array.from(
-      { length: count },
-      () => this.at(randomIndex(random, this.#size)),
+    return Array.from({ length: count }, () =>
+      this.at(randomIndex(random, this.#size))
     );
   }
 
   /** Sample unique experiences for the opt-in full-backprop training mode.
- * @param {number} count - Must not exceed the stored experience count.
- * @param {() => number} random - Random value in [0, 1).
- * @returns {Array<*>} Experiences; throws RangeError for invalid counts.
- */
+   * @param {number} count - Must not exceed the stored experience count.
+   * @param {() => number} random - Random value in [0, 1).
+   * @returns {Array<*>} Experiences; throws RangeError for invalid counts.
+   */
   sampleWithoutReplacement(count, random = Math.random) {
     if (!Number.isSafeInteger(count) || count < 0) {
-      throw new RangeError("Sample count must be a non-negative integer.");
+      throw new RangeError('Sample count must be a non-negative integer.');
     }
     if (count > this.#size) {
-      throw new RangeError("Cannot sample more unique items than the buffer contains.");
+      throw new RangeError(
+        'Cannot sample more unique items than the buffer contains.'
+      );
     }
 
-    if (typeof random !== "function") {
-      throw new TypeError("Random source must be a function.");
+    if (typeof random !== 'function') {
+      throw new TypeError('Random source must be a function.');
     }
 
     // A sparse partial Fisher-Yates shuffle keeps the same uniform

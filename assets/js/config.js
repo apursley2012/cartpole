@@ -39,7 +39,7 @@ export const AGENT_DEFAULTS = Object.freeze({
   explorationRate: 1.0,
   explorationMin: 0.01,
   explorationDecay: 0.995,
-  trainingMode: "legacy",
+  trainingMode: 'legacy',
   targetSyncInterval: 100,
 });
 

@@ -10,7 +10,7 @@
   ******************************************************************************
  */                                                                             
 
-import { STATE_INDEX } from "./config.js";
+import { STATE_INDEX } from './config.js';
 
 const DRAWING = Object.freeze({
   trackStartX: 70,
@@ -37,12 +37,12 @@ const DRAWING = Object.freeze({
 });
 
 const COLORS = Object.freeze({
-  paper: "#FFFDF6",
-  ink: "#11172B",
-  line: "#D7DCE8",
-  coral: "#FF5F57",
-  yellow: "#FFD65A",
-  blue: "#4E78FF",
+  paper: '#FFFDF6',
+  ink: '#11172B',
+  line: '#D7DCE8',
+  coral: '#FF5F57',
+  yellow: '#FFD65A',
+  blue: '#4E78FF',
 });
 
 const CHART = Object.freeze({
@@ -58,27 +58,17 @@ const CHART = Object.freeze({
 });
 
 export function createCanvasRenderer(canvas, chart) {
-  const context = canvas.getContext("2d");
-  const chartContext = chart.getContext("2d");
+  const context = canvas.getContext('2d');
+  const chartContext = chart.getContext('2d');
 
   if (!context || !chartContext) {
-    throw new Error("Canvas rendering is not supported by this browser.");
+    throw new Error('Canvas rendering is not supported by this browser.');
   }
 
   function drawCartPole(state) {
-    context.clearRect(
-      0,
-      0,
-      canvas.width,
-      canvas.height,
-    );
+    context.clearRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = COLORS.paper;
-    context.fillRect(
-      0,
-      0,
-      canvas.width,
-      canvas.height,
-    );
+    context.fillRect(0, 0, canvas.width, canvas.height);
 
     drawTrack();
     drawCart(state);
@@ -93,8 +83,7 @@ export function createCanvasRenderer(canvas, chart) {
     context.stroke();
 
     for (let i = 0; i <= DRAWING.trackTickCount; i += 1) {
-      const tickX =
-        DRAWING.trackStartX + i * DRAWING.trackTickSpacing;
+      const tickX = DRAWING.trackStartX + i * DRAWING.trackTickSpacing;
 
       context.beginPath();
       context.moveTo(tickX, DRAWING.trackY - 10);
@@ -116,7 +105,7 @@ export function createCanvasRenderer(canvas, chart) {
       cartY - DRAWING.cartHalfHeight,
       DRAWING.cartWidth,
       DRAWING.cartHeight,
-      DRAWING.cartRadius,
+      DRAWING.cartRadius
     );
     context.fill();
 
@@ -137,7 +126,7 @@ export function createCanvasRenderer(canvas, chart) {
         cartY + DRAWING.wheelOffsetY,
         DRAWING.wheelRadius,
         0,
-        Math.PI * 2,
+        Math.PI * 2
       );
       context.fill();
 
@@ -148,7 +137,7 @@ export function createCanvasRenderer(canvas, chart) {
         cartY + DRAWING.wheelOffsetY,
         DRAWING.wheelHubRadius,
         0,
-        Math.PI * 2,
+        Math.PI * 2
       );
       context.fill();
       context.fillStyle = COLORS.ink;
@@ -163,7 +152,7 @@ export function createCanvasRenderer(canvas, chart) {
 
     context.strokeStyle = COLORS.yellow;
     context.lineWidth = DRAWING.poleWidth;
-    context.lineCap = "round";
+    context.lineCap = 'round';
     context.beginPath();
     context.moveTo(cartX, baseY);
     context.lineTo(tipX, tipY);
@@ -171,62 +160,29 @@ export function createCanvasRenderer(canvas, chart) {
 
     context.fillStyle = COLORS.ink;
     context.beginPath();
-    context.arc(
-      cartX,
-      baseY,
-      DRAWING.pivotRadius,
-      0,
-      Math.PI * 2,
-    );
+    context.arc(cartX, baseY, DRAWING.pivotRadius, 0, Math.PI * 2);
     context.fill();
 
     context.fillStyle = COLORS.paper;
     context.beginPath();
-    context.arc(
-      cartX,
-      baseY,
-      DRAWING.pivotHubRadius,
-      0,
-      Math.PI * 2,
-    );
+    context.arc(cartX, baseY, DRAWING.pivotHubRadius, 0, Math.PI * 2);
     context.fill();
   }
 
-  function drawRoundedRectangle(
-    drawingContext,
-    x,
-    y,
-    width,
-    height,
-    radius,
-  ) {
+  function drawRoundedRectangle(drawingContext, x, y, width, height, radius) {
     drawingContext.beginPath();
     drawingContext.roundRect(x, y, width, height, radius);
   }
 
   function drawChart(scores) {
-    chartContext.clearRect(
-      0,
-      0,
-      chart.width,
-      chart.height,
-    );
+    chartContext.clearRect(0, 0, chart.width, chart.height);
     chartContext.fillStyle = COLORS.paper;
-    chartContext.fillRect(
-      0,
-      0,
-      chart.width,
-      chart.height,
-    );
+    chartContext.fillRect(0, 0, chart.width, chart.height);
 
     chartContext.strokeStyle = COLORS.line;
     chartContext.lineWidth = 1;
 
-    for (
-      let y = CHART.gridStartY;
-      y < chart.height;
-      y += CHART.gridSpacingY
-    ) {
+    for (let y = CHART.gridStartY; y < chart.height; y += CHART.gridSpacingY) {
       chartContext.beginPath();
       chartContext.moveTo(CHART.plotStartX, y);
       chartContext.lineTo(chart.width - CHART.plotEndPaddingX, y);
@@ -246,14 +202,12 @@ export function createCanvasRenderer(canvas, chart) {
     scores.forEach((score, index) => {
       const x =
         CHART.plotStartX +
-        (
-          index / Math.max(1, scores.length - 1)
-        ) * (chart.width - CHART.plotHorizontalPadding);
+        (index / Math.max(1, scores.length - 1)) *
+          (chart.width - CHART.plotHorizontalPadding);
       const y =
         chart.height -
         CHART.plotBottomPadding -
-        (score / maximumScore) *
-        (chart.height - CHART.plotVerticalPadding);
+        (score / maximumScore) * (chart.height - CHART.plotVerticalPadding);
 
       if (index === 0) {
         chartContext.moveTo(x, y);

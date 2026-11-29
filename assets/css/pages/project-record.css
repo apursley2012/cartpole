@@ -38,13 +38,13 @@
 }
 
 .configuration-card:after {
-  content: "";
+  content: '';
   position: absolute;
   width: 105px;
   height: 105px;
   right: -42px;
   bottom: -48px;
-  border: 16px solid #11172B1A;
+  border: 16px solid #11172b1a;
   border-radius: 50%;
 }
 
@@ -105,10 +105,10 @@
 }
 
 .config-blue:after {
-  border-color: #FFFFFF29;
+  border-color: #ffffff29;
 }
 
-@media (max-width:700px) {
+@media (max-width: 700px) {
   .configuration-grid {
     grid-template-columns: 1fr;
     gap: 1rem;

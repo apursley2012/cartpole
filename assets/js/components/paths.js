@@ -14,7 +14,7 @@
  * @returns {string} Last pathname segment, defaulting to index.html.
  */
 export function currentPage() {
-  return window.location.pathname.split("/").pop() || "index.html";
+  return window.location.pathname.split('/').pop() || 'index.html';
 }
 
 /** Resolve a sibling website page without assuming a GitHub Pages domain root.
@@ -29,5 +29,5 @@ export function pageHref(filename) {
  * @returns {string} Relative path from any website page at the repository root.
  */
 export function notebookHref() {
-  return "./Original/cartpole.ipynb";
+  return './Original/cartpole.ipynb';
 }

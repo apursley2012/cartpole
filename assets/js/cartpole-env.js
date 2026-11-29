@@ -16,7 +16,7 @@
  * Source: https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/classic_control/cartpole.py
  * License and attribution details: ../../../../THIRD_PARTY_NOTICES.md
  */
-import { CARTPOLE_DEFAULTS } from "./config.js";
+import { CARTPOLE_DEFAULTS } from './config.js';
 
 /**
  * Browser implementation of the CartPole-v1 dynamics used by the original
@@ -24,30 +24,33 @@ import { CARTPOLE_DEFAULTS } from "./config.js";
  */
 export class CartPoleEnvironment {
   constructor(config = CARTPOLE_DEFAULTS) {
-    if (!config || typeof config !== "object") {
-      throw new TypeError("CartPole configuration must be an object.");
+    if (!config || typeof config !== 'object') {
+      throw new TypeError('CartPole configuration must be an object.');
     }
     const positiveFields = [
-      "gravity",
-      "massCart",
-      "massPole",
-      "poleHalfLength",
-      "forceMagnitude",
-      "timeStepSeconds",
-      "thetaThresholdDegrees",
-      "xThreshold",
+      'gravity',
+      'massCart',
+      'massPole',
+      'poleHalfLength',
+      'forceMagnitude',
+      'timeStepSeconds',
+      'thetaThresholdDegrees',
+      'xThreshold',
     ];
     for (const key of positiveFields) {
-      if (typeof config[key] !== "number" ||
-        !Number.isFinite(config[key]) || config[key] <= 0) {
+      if (
+        typeof config[key] !== 'number' ||
+        !Number.isFinite(config[key]) ||
+        config[key] <= 0
+      ) {
         throw new RangeError(`${key} must be a positive finite number.`);
       }
     }
     if (config.thetaThresholdDegrees >= 90) {
-      throw new RangeError("thetaThresholdDegrees must be below 90.");
+      throw new RangeError('thetaThresholdDegrees must be below 90.');
     }
     if (!Number.isSafeInteger(config.maxSteps) || config.maxSteps <= 0) {
-      throw new RangeError("maxSteps must be a positive safe integer.");
+      throw new RangeError('maxSteps must be a positive safe integer.');
     }
     this.gravity = config.gravity;
     this.massCart = config.massCart;
@@ -57,8 +60,7 @@ export class CartPoleEnvironment {
     this.poleMassLength = this.massPole * this.length;
     this.forceMag = config.forceMagnitude;
     this.tau = config.timeStepSeconds;
-    this.thetaThresholdRadians =
-      config.thetaThresholdDegrees * Math.PI / 180;
+    this.thetaThresholdRadians = (config.thetaThresholdDegrees * Math.PI) / 180;
     this.xThreshold = config.xThreshold;
     this.maxSteps = config.maxSteps;
 
@@ -72,10 +74,7 @@ export class CartPoleEnvironment {
    * @returns {number[]} A copy of the four-value environment state.
    */
   reset() {
-    this.state = Array.from(
-      { length: 4 },
-      () => Math.random() * 0.1 - 0.05,
-    );
+    this.state = Array.from({ length: 4 }, () => Math.random() * 0.1 - 0.05);
     this.steps = 0;
 
     return [...this.state];
@@ -99,7 +98,9 @@ export class CartPoleEnvironment {
    */
   step(action) {
     if (action !== 0 && action !== 1) {
-      throw new RangeError(`Action must be 0 or 1; received ${String(action)}.`);
+      throw new RangeError(
+        `Action must be 0 or 1; received ${String(action)}.`
+      );
     }
 
     const [x, xDot, theta, thetaDot] = this.state;
@@ -112,24 +113,16 @@ export class CartPoleEnvironment {
      * the browser physics can be compared directly with the referenced model.
      */
     const temp =
-      (
-        force +
-        this.poleMassLength * thetaDot * thetaDot * sinTheta
-      ) / this.totalMass;
+      (force + this.poleMassLength * thetaDot * thetaDot * sinTheta) /
+      this.totalMass;
 
     const thetaAcc =
       (this.gravity * sinTheta - cosTheta * temp) /
-      (
-        this.length *
-        (
-          4 / 3 -
-          this.massPole * cosTheta * cosTheta / this.totalMass
-        )
-      );
+      (this.length *
+        (4 / 3 - (this.massPole * cosTheta * cosTheta) / this.totalMass));
 
     const xAcc =
-      temp -
-      this.poleMassLength * thetaAcc * cosTheta / this.totalMass;
+      temp - (this.poleMassLength * thetaAcc * cosTheta) / this.totalMass;
 
     // Use explicit Euler integration to match the referenced CartPole model.
     this.state = [

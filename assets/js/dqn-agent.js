@@ -19,8 +19,8 @@
  * The browser implementation, compatibility mode, and full-backprop option
  * are maintained as project-specific JavaScript source.
  */
-import { AGENT_DEFAULTS, NETWORK_SHAPE } from "./config.js";
-import { ReplayBuffer } from "./replay-buffer.js";
+import { AGENT_DEFAULTS, NETWORK_SHAPE } from './config.js';
+import { ReplayBuffer } from './replay-buffer.js';
 
 const TEMPORAL_DIFFERENCE_ERROR_LIMIT = 10;
 const LEGACY_HIDDEN_LAYER_UPDATE_SCALE = 0.2;
@@ -33,7 +33,7 @@ function requireFiniteState(state) {
     state.length !== NETWORK_SHAPE.input ||
     !state.every(Number.isFinite)
   ) {
-    throw new TypeError("State must contain four finite numbers.");
+    throw new TypeError('State must contain four finite numbers.');
   }
 }
 
@@ -45,32 +45,31 @@ function requireFiniteState(state) {
  * available as an opt-in without changing the existing demo's default logic.
  */
 export class DQNAgent {
-
   constructor(config = {}) {
-    if (!config || typeof config !== "object" || Array.isArray(config)) {
-      throw new TypeError("Agent configuration must be an object.");
+    if (!config || typeof config !== 'object' || Array.isArray(config)) {
+      throw new TypeError('Agent configuration must be an object.');
     }
 
     const settings = { ...AGENT_DEFAULTS, ...config };
 
-    const isFiniteNumber = value =>
-      typeof value === "number" && Number.isFinite(value);
-    const isProbability = value =>
+    const isFiniteNumber = (value) =>
+      typeof value === 'number' && Number.isFinite(value);
+    const isProbability = (value) =>
       isFiniteNumber(value) && value >= 0 && value <= 1;
 
     if (!isProbability(settings.gamma)) {
-      throw new RangeError("gamma must be between 0 and 1.");
+      throw new RangeError('gamma must be between 0 and 1.');
     }
     if (!isFiniteNumber(settings.learningRate) || settings.learningRate <= 0) {
-      throw new RangeError("learningRate must be a positive finite number.");
+      throw new RangeError('learningRate must be a positive finite number.');
     }
-    for (const key of ["memorySize", "batchSize", "targetSyncInterval"]) {
+    for (const key of ['memorySize', 'batchSize', 'targetSyncInterval']) {
       if (!Number.isSafeInteger(settings[key]) || settings[key] <= 0) {
         throw new RangeError(`${key} must be a positive safe integer.`);
       }
     }
     if (settings.batchSize > settings.memorySize) {
-      throw new RangeError("batchSize must not exceed memorySize.");
+      throw new RangeError('batchSize must not exceed memorySize.');
     }
     if (
       !isProbability(settings.explorationRate) ||
@@ -78,10 +77,12 @@ export class DQNAgent {
       !isProbability(settings.explorationDecay) ||
       settings.explorationRate < settings.explorationMin
     ) {
-      throw new RangeError("Exploration settings must be valid probabilities, with explorationRate at least explorationMin.");
+      throw new RangeError(
+        'Exploration settings must be valid probabilities, with explorationRate at least explorationMin.'
+      );
     }
-    if (!["legacy", "full-backprop"].includes(settings.trainingMode)) {
-      throw new RangeError("trainingMode must be legacy or full-backprop.");
+    if (!['legacy', 'full-backprop'].includes(settings.trainingMode)) {
+      throw new RangeError('trainingMode must be legacy or full-backprop.');
     }
 
     this.gamma = settings.gamma;
@@ -98,17 +99,17 @@ export class DQNAgent {
     this.memory = new ReplayBuffer(this.memorySize);
     this.w1 = this.createWeightMatrix(
       NETWORK_SHAPE.input,
-      NETWORK_SHAPE.hidden1,
+      NETWORK_SHAPE.hidden1
     );
     this.b1 = new Array(NETWORK_SHAPE.hidden1).fill(0);
     this.w2 = this.createWeightMatrix(
       NETWORK_SHAPE.hidden1,
-      NETWORK_SHAPE.hidden2,
+      NETWORK_SHAPE.hidden2
     );
     this.b2 = new Array(NETWORK_SHAPE.hidden2).fill(0);
     this.w3 = this.createWeightMatrix(
       NETWORK_SHAPE.hidden2,
-      NETWORK_SHAPE.output,
+      NETWORK_SHAPE.output
     );
     this.b3 = new Array(NETWORK_SHAPE.output).fill(0);
 
@@ -120,12 +121,11 @@ export class DQNAgent {
    * range as the original implementation.
    */
   createWeightMatrix(rows, columns) {
-    return Array.from(
-      { length: rows },
-      () => Array.from(
+    return Array.from({ length: rows }, () =>
+      Array.from(
         { length: columns },
-        () => (Math.random() - 0.5) * WEIGHT_INITIALIZATION_RANGE,
-      ),
+        () => (Math.random() - 0.5) * WEIGHT_INITIALIZATION_RANGE
+      )
     );
   }
 
@@ -162,7 +162,7 @@ export class DQNAgent {
       this.w2,
       this.b2,
       this.w3,
-      this.b3,
+      this.b3
     );
   }
 
@@ -178,7 +178,7 @@ export class DQNAgent {
       this.targetW2,
       this.targetB2,
       this.targetW3,
-      this.targetB3,
+      this.targetB3
     );
   }
 
@@ -223,16 +223,16 @@ export class DQNAgent {
       !state.every(Number.isFinite) ||
       !nextState.every(Number.isFinite)
     ) {
-      throw new TypeError("Transitions require two finite four-number states.");
+      throw new TypeError('Transitions require two finite four-number states.');
     }
     if (action !== 0 && action !== 1) {
-      throw new RangeError("Transition action must be 0 or 1.");
+      throw new RangeError('Transition action must be 0 or 1.');
     }
-    if (typeof reward !== "number" || !Number.isFinite(reward)) {
-      throw new TypeError("Transition reward must be a finite number.");
+    if (typeof reward !== 'number' || !Number.isFinite(reward)) {
+      throw new TypeError('Transition reward must be a finite number.');
     }
-    if (typeof terminal !== "boolean") {
-      throw new TypeError("Transition terminal flag must be a boolean.");
+    if (typeof terminal !== 'boolean') {
+      throw new TypeError('Transition terminal flag must be a boolean.');
     }
 
     this.memory.push({
@@ -252,7 +252,7 @@ export class DQNAgent {
    * layers. Full-backprop mode is an opt-in corrected implementation.
    */
   trainSample(sample) {
-    if (this.trainingMode === "full-backprop") {
+    if (this.trainingMode === 'full-backprop') {
       this.trainSampleWithFullBackprop(sample);
       return;
     }
@@ -266,28 +266,20 @@ export class DQNAgent {
     const output = this.dense(hidden2, this.w3, this.b3, false);
     const nextQ = this.predict(sample.nextState);
     const target =
-      sample.reward +
-      (
-        sample.terminal
-          ? 0
-          : this.gamma * Math.max(...nextQ)
-      );
+      sample.reward + (sample.terminal ? 0 : this.gamma * Math.max(...nextQ));
     // Bound temporal-difference errors to prevent unusually large updates.
     const error = Math.max(
       -TEMPORAL_DIFFERENCE_ERROR_LIMIT,
-      Math.min(TEMPORAL_DIFFERENCE_ERROR_LIMIT, target - output[sample.action]),
+      Math.min(TEMPORAL_DIFFERENCE_ERROR_LIMIT, target - output[sample.action])
     );
 
     for (let i = 0; i < NETWORK_SHAPE.hidden2; i += 1) {
-      this.w3[i][sample.action] +=
-        this.learningRate * error * hidden2[i];
+      this.w3[i][sample.action] += this.learningRate * error * hidden2[i];
     }
     this.b3[sample.action] += this.learningRate * error;
 
     // Preserve original ordering: hidden error uses the just-updated w3 value.
-    const hidden2Error = this.w3.map(
-      row => row[sample.action] * error,
-    );
+    const hidden2Error = this.w3.map((row) => row[sample.action] * error);
 
     for (let i = 0; i < NETWORK_SHAPE.hidden2; i += 1) {
       if (hidden2[i] <= 0) {
@@ -314,16 +306,11 @@ export class DQNAgent {
     const output = this.dense(hidden2, this.w3, this.b3, false);
     const nextQ = this.predictTarget(sample.nextState);
     const target =
-      sample.reward +
-      (
-        sample.terminal
-          ? 0
-          : this.gamma * Math.max(...nextQ)
-      );
+      sample.reward + (sample.terminal ? 0 : this.gamma * Math.max(...nextQ));
     // Bound temporal-difference errors to prevent unusually large updates.
     const error = Math.max(
       -TEMPORAL_DIFFERENCE_ERROR_LIMIT,
-      Math.min(TEMPORAL_DIFFERENCE_ERROR_LIMIT, target - output[sample.action]),
+      Math.min(TEMPORAL_DIFFERENCE_ERROR_LIMIT, target - output[sample.action])
     );
 
     // Use the same pre-update weights for every gradient; in-place updates would change backpropagation.
@@ -333,9 +320,7 @@ export class DQNAgent {
 
     for (let i = 0; i < NETWORK_SHAPE.hidden2; i += 1) {
       hidden2Gradient[i] =
-        hidden2[i] > 0
-          ? this.w3[i][sample.action] * outputGradient
-          : 0;
+        hidden2[i] > 0 ? this.w3[i][sample.action] * outputGradient : 0;
     }
 
     for (let j = 0; j < NETWORK_SHAPE.hidden1; j += 1) {
@@ -360,8 +345,7 @@ export class DQNAgent {
 
     for (let j = 0; j < NETWORK_SHAPE.hidden1; j += 1) {
       for (let i = 0; i < NETWORK_SHAPE.hidden2; i += 1) {
-        this.w2[j][i] +=
-          this.learningRate * hidden2Gradient[i] * hidden1[j];
+        this.w2[j][i] += this.learningRate * hidden2Gradient[i] * hidden1[j];
       }
     }
 
@@ -372,9 +356,7 @@ export class DQNAgent {
     for (let k = 0; k < NETWORK_SHAPE.input; k += 1) {
       for (let j = 0; j < NETWORK_SHAPE.hidden1; j += 1) {
         this.w1[k][j] +=
-          this.learningRate *
-          hidden1Gradient[j] *
-          sample.state[k];
+          this.learningRate * hidden1Gradient[j] * sample.state[k];
       }
     }
 
@@ -402,7 +384,7 @@ export class DQNAgent {
      * The opt-in full-backprop path uses unique samples per replay batch.
      */
     const batch =
-      this.trainingMode === "full-backprop"
+      this.trainingMode === 'full-backprop'
         ? this.memory.sampleWithoutReplacement(this.batchSize)
         : this.memory.sampleWithReplacement(this.batchSize);
 
@@ -412,7 +394,7 @@ export class DQNAgent {
 
     this.explorationRate = Math.max(
       this.explorationMin,
-      this.explorationRate * this.explorationDecay,
+      this.explorationRate * this.explorationDecay
     );
   }
 
@@ -430,6 +412,6 @@ export class DQNAgent {
   }
 
   cloneMatrix(matrix) {
-    return matrix.map(row => [...row]);
+    return matrix.map((row) => [...row]);
   }
 }

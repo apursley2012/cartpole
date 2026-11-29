@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -12,24 +12,32 @@
 -->                                                                             
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="Alysha Pursley" name="author"/>
-    <meta content="width=device-width,initial-scale=1" name="viewport"/>
-    <meta content="Learn how a Deep Q-Network balances CartPole using state observations, epsilon-greedy actions, replay memory, Bellman targets, and neural-network training." name="description"/>
-    <title>Deep Q-Learning in the CartPole Problem | CartPole Balance Lab</title>
-    <meta content="#171d36" name="theme-color"/>
-    <meta content="strict-origin-when-cross-origin" name="referrer"/>
-    <meta content="Alysha Pursley" property="article:author"/>
-    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
-    <link href="./assets/css/tokens.css" rel="stylesheet"/>
-    <link href="./assets/css/base.css" rel="stylesheet"/>
-    <link href="./assets/css/components/brand.css" rel="stylesheet"/>
-    <link href="./assets/css/components/content.css" rel="stylesheet"/>
-    <link href="./assets/css/components/cards.css" rel="stylesheet"/>
-    <link href="./assets/css/components/header.css" rel="stylesheet"/>
-    <link href="./assets/css/components/navigation.css" rel="stylesheet"/>
-    <link href="./assets/css/components/footer.css" rel="stylesheet"/>
-    <link href="./assets/css/components/accessibility.css" rel="stylesheet"/>
+    <meta charset="utf-8" />
+    <meta content="Alysha Pursley" name="author" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="Learn how a Deep Q-Network balances CartPole using state observations, epsilon-greedy actions, replay memory, Bellman targets, and neural-network training."
+      name="description"
+    />
+    <title>
+      Deep Q-Learning in the CartPole Problem | CartPole Balance Lab
+    </title>
+    <meta content="#171d36" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+    <meta content="Alysha Pursley" property="article:author" />
+    <meta
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      http-equiv="Content-Security-Policy"
+    />
+    <link href="./assets/css/tokens.css" rel="stylesheet" />
+    <link href="./assets/css/base.css" rel="stylesheet" />
+    <link href="./assets/css/components/brand.css" rel="stylesheet" />
+    <link href="./assets/css/components/content.css" rel="stylesheet" />
+    <link href="./assets/css/components/cards.css" rel="stylesheet" />
+    <link href="./assets/css/components/header.css" rel="stylesheet" />
+    <link href="./assets/css/components/navigation.css" rel="stylesheet" />
+    <link href="./assets/css/components/footer.css" rel="stylesheet" />
+    <link href="./assets/css/components/accessibility.css" rel="stylesheet" />
   </head>
   <body class="page-technical-article">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -51,115 +59,349 @@
     -->
     <main class="article-shell" id="main-content" tabindex="-1">
       <article class="article-card">
-        <p><a href="./articles.html">← All articles</a>
-        </p>
+        <p><a href="./articles.html">← All articles</a></p>
         <h1>Deep Q-Learning in the CartPole Problem</h1>
         <section class="reading-section">
           <h2>Goal of the Agent</h2>
-          <p>The primary objective in the CartPole environment is to keep the pole balanced upright for as long as possible. This is achieved by applying discrete forces to the cart, moving it either left or right in response to the current state. The agent must make real-time decisions to correct the pole's angle and maintain balance throughout each episode.</p>
-          <p>Effective performance depends on the agent's ability to predict the consequences of its actions and respond to subtle changes in the environment. By developing a reliable strategy, the agent learns to maximize the duration of each episode and, therefore, the total cumulative reward. The process highlights the importance of real-time adaptation and continuous learning.</p>
+          <p>
+            The primary objective in the CartPole environment is to keep the
+            pole balanced upright for as long as possible. This is achieved by
+            applying discrete forces to the cart, moving it either left or right
+            in response to the current state. The agent must make real-time
+            decisions to correct the pole's angle and maintain balance
+            throughout each episode.
+          </p>
+          <p>
+            Effective performance depends on the agent's ability to predict the
+            consequences of its actions and respond to subtle changes in the
+            environment. By developing a reliable strategy, the agent learns to
+            maximize the duration of each episode and, therefore, the total
+            cumulative reward. The process highlights the importance of
+            real-time adaptation and continuous learning.
+          </p>
         </section>
         <section class="reading-section">
           <h2>Various State Values</h2>
-          <p>The CartPole environment represents the system's current condition using four state values:</p>
+          <p>
+            The CartPole environment represents the system's current condition
+            using four state values:
+          </p>
           <ul>
-            <li>Cart Position: the horizontal position of the cart on the track.</li>
-            <li>Cart Velocity: the speed and direction of the cart’s movement.</li>
-            <li>Pole Angle: the angle between the pole and the vertical axis.</li>
-            <li>Pole Angular Velocity: the rate at which the pole’s angle is changing.</li>
+            <li>
+              Cart Position: the horizontal position of the cart on the track.
+            </li>
+            <li>
+              Cart Velocity: the speed and direction of the cart’s movement.
+            </li>
+            <li>
+              Pole Angle: the angle between the pole and the vertical axis.
+            </li>
+            <li>
+              Pole Angular Velocity: the rate at which the pole’s angle is
+              changing.
+            </li>
           </ul>
-          <p>These state variables provide the agent with a full picture of the environment’s dynamics. Accurate interpretation of these values is essential for effective decision-making. For instance, a pole that is slightly tilted but accelerating quickly may require different action than one with a larger but slower tilt. The agent’s ability to process these values in combination influences its performance and stability (Bertsekas &amp; Tsitsiklis, 2012).</p>
+          <p>
+            These state variables provide the agent with a full picture of the
+            environment’s dynamics. Accurate interpretation of these values is
+            essential for effective decision-making. For instance, a pole that
+            is slightly tilted but accelerating quickly may require different
+            action than one with a larger but slower tilt. The agent’s ability
+            to process these values in combination influences its performance
+            and stability (Bertsekas &amp; Tsitsiklis, 2012).
+          </p>
         </section>
         <section class="reading-section">
           <h2>Possible Actions</h2>
-          <p>The action space in CartPole consists of two discrete options: applying a force of -1 to move the cart left or +1 to move it right. These binary actions make the environment simple to understand, but not necessarily easy to solve. The timing and sequence of actions are critical for maintaining the pole's balance.</p>
-          <p>The agent must learn when each action is most effective based on the current state. Success depends on its ability to anticipate how a particular force will impact the pole’s motion and adjust accordingly. Over time, the agent develops an effective policy that optimizes its action choices based on the observed state transitions (OpenAI, 2016).</p>
+          <p>
+            The action space in CartPole consists of two discrete options:
+            applying a force of -1 to move the cart left or +1 to move it right.
+            These binary actions make the environment simple to understand, but
+            not necessarily easy to solve. The timing and sequence of actions
+            are critical for maintaining the pole's balance.
+          </p>
+          <p>
+            The agent must learn when each action is most effective based on the
+            current state. Success depends on its ability to anticipate how a
+            particular force will impact the pole’s motion and adjust
+            accordingly. Over time, the agent develops an effective policy that
+            optimizes its action choices based on the observed state transitions
+            (OpenAI, 2016).
+          </p>
         </section>
         <h2>Deep Q-Network Algorithm</h2>
-        <p>The CartPole solution is implemented using the Deep Q-Network (DQN) algorithm, which integrates Q-learning with deep learning. Instead of storing Q-values in a table, DQN uses a neural network to estimate the Q-values for each action given a particular state. This approach allows for generalization across continuous or high-dimensional state spaces.</p>
-        <p>The original Python project uses TensorFlow and Keras for training. The browser demo uses a separate JavaScript implementation so visitors can try the environment without installing Python.</p>
+        <p>
+          The CartPole solution is implemented using the Deep Q-Network (DQN)
+          algorithm, which integrates Q-learning with deep learning. Instead of
+          storing Q-values in a table, DQN uses a neural network to estimate the
+          Q-values for each action given a particular state. This approach
+          allows for generalization across continuous or high-dimensional state
+          spaces.
+        </p>
+        <p>
+          The original Python project uses TensorFlow and Keras for training.
+          The browser demo uses a separate JavaScript implementation so visitors
+          can try the environment without installing Python.
+        </p>
         <h2>How the Neural Network Is Used</h2>
-        <p>The neural network used in the code consists of two hidden layers with 24 units each and ReLU activation functions. The output layer provides a Q-value for each possible action, given the current state input. The input layer accepts the four state variables, transforming them through the network to estimate expected rewards.</p>
-        <p>When the agent is not exploring, it selects the action with the larger predicted Q-value. When the values tie, the browser implementation selects the left action. Because the network begins with random weights, early predictions should not be mistaken for informed decisions.</p>
+        <p>
+          The neural network used in the code consists of two hidden layers with
+          24 units each and ReLU activation functions. The output layer provides
+          a Q-value for each possible action, given the current state input. The
+          input layer accepts the four state variables, transforming them
+          through the network to estimate expected rewards.
+        </p>
+        <p>
+          When the agent is not exploring, it selects the action with the larger
+          predicted Q-value. When the values tie, the browser implementation
+          selects the left action. Because the network begins with random
+          weights, early predictions should not be mistaken for informed
+          decisions.
+        </p>
         <div class="code-window">
-          <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>dqn-agent.js · action selection</strong><span>JAVASCRIPT</span>
-          </div><pre class="code-editor"><code>act(state) {
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>dqn-agent.js · action selection</strong
+            ><span>JAVASCRIPT</span>
+          </div>
+          <pre class="code-editor"><code>act(state) {
   if (Math.random() &lt; this.explorationRate) {
     return Math.random() &lt; 0.5 ? 0 : 1;
   }
 
   const qValues = this.predict(state);
   return qValues[1] &gt; qValues[0] ? 1 : 0;
-}</code></pre></div>
+}</code></pre>
+        </div>
         <h2>Exploration and Action Selection</h2>
-        <p>The code uses epsilon-greedy exploration with parameters for maximum, minimum, and decay rates. These settings govern how often the agent chooses a random action versus exploiting known strategies. Exploration starts at 1.0 and decays over time, reducing the chance of random action as learning progresses.</p>
-        <p>The browser displays epsilon with three decimal places, but it uses the full value when selecting an action. The displayed number is rounded for readability only.</p>
+        <p>
+          The code uses epsilon-greedy exploration with parameters for maximum,
+          minimum, and decay rates. These settings govern how often the agent
+          chooses a random action versus exploiting known strategies.
+          Exploration starts at 1.0 and decays over time, reducing the chance of
+          random action as learning progresses.
+        </p>
+        <p>
+          The browser displays epsilon with three decimal places, but it uses
+          the full value when selecting an action. The displayed number is
+          rounded for readability only.
+        </p>
         <h2>Recording Experiences</h2>
-        <p>After choosing an action, the environment advances its physics by 0.02 seconds and returns a new state, reward, and episode-ending flags. The agent stores the old state, action, reward, next state, and terminal condition as a transition. This five-part record lets the learner revisit a decision after the simulation has moved on.</p>
-        <p>In the browser, a transition earns +1 except when the episode ends through failure before the 500-step limit, in which case it earns -1. The agent does not learn from a transition taken in manual mode; manual controls move the environment without adding to replay memory.</p>
+        <p>
+          After choosing an action, the environment advances its physics by 0.02
+          seconds and returns a new state, reward, and episode-ending flags. The
+          agent stores the old state, action, reward, next state, and terminal
+          condition as a transition. This five-part record lets the learner
+          revisit a decision after the simulation has moved on.
+        </p>
+        <p>
+          In the browser, a transition earns +1 except when the episode ends
+          through failure before the 500-step limit, in which case it earns -1.
+          The agent does not learn from a transition taken in manual mode;
+          manual controls move the environment without adding to replay memory.
+        </p>
         <h2>Experience Replay</h2>
-        <p>Experience replay is a core feature of the DQN implementation in the code. It involves saving past experiences in a memory buffer and randomly sampling from them during training. This approach helps stabilize learning by preventing the network from overfitting to recent or highly correlated experiences.</p>
-        <p>Training begins only when the buffer holds at least 20 experiences. The default legacy path draws 20 samples <em>with replacement</em>, so a transition may appear more than once in a batch. The alternative full-backprop path samples without replacement. Both are deliberate implementation details; describing every replay batch as unique would be inaccurate.</p>
+        <p>
+          Experience replay is a core feature of the DQN implementation in the
+          code. It involves saving past experiences in a memory buffer and
+          randomly sampling from them during training. This approach helps
+          stabilize learning by preventing the network from overfitting to
+          recent or highly correlated experiences.
+        </p>
+        <p>
+          Training begins only when the buffer holds at least 20 experiences.
+          The default legacy path draws 20 samples <em>with replacement</em>, so
+          a transition may appear more than once in a batch. The alternative
+          full-backprop path samples without replacement. Both are deliberate
+          implementation details; describing every replay batch as unique would
+          be inaccurate.
+        </p>
         <section class="reading-section">
           <h2>How Experience Replay Works</h2>
-          <p>Each experience is stored as a tuple: the current state, the action taken, the reward received, the next state, and whether the episode ended. The agent randomly samples batches of these experiences during training. This randomness helps smooth out learning and allows the network to benefit from both good and bad decisions it has made in the past.</p>
-          <p>The Q-values are then updated using the Bellman equation, which helps the agent learn how rewards add up over time. This replay approach keeps the learning process efficient and helps avoid instability.</p>
+          <p>
+            Each experience is stored as a tuple: the current state, the action
+            taken, the reward received, the next state, and whether the episode
+            ended. The agent randomly samples batches of these experiences
+            during training. This randomness helps smooth out learning and
+            allows the network to benefit from both good and bad decisions it
+            has made in the past.
+          </p>
+          <p>
+            The Q-values are then updated using the Bellman equation, which
+            helps the agent learn how rewards add up over time. This replay
+            approach keeps the learning process efficient and helps avoid
+            instability.
+          </p>
         </section>
         <section class="reading-section">
           <h2>Effect of Discount Factor on Future Rewards</h2>
-          <p>The discount factor (gamma) decides how much the agent cares about future rewards. A higher value means it focuses more on long-term success, while a lower value makes it prioritize short-term gains.</p>
+          <p>
+            The discount factor (gamma) decides how much the agent cares about
+            future rewards. A higher value means it focuses more on long-term
+            success, while a lower value makes it prioritize short-term gains.
+          </p>
         </section>
         <section class="reading-section">
           <h2>Impact of Learning Rate</h2>
-          <p>The learning rate controls how fast the agent updates what it knows. A higher rate can speed up training but might cause the agent to overshoot or become unstable. A lower rate leads to slower but more stable learning.</p>
+          <p>
+            The learning rate controls how fast the agent updates what it knows.
+            A higher rate can speed up training but might cause the agent to
+            overshoot or become unstable. A lower rate leads to slower but more
+            stable learning.
+          </p>
         </section>
         <section class="reading-section">
           <h2>Exploration Parameters</h2>
-          <p>The following settings come from my original experiment notes. They describe those experiments, not the current browser demo settings.</p>
-          <p>Exploration settings define how much the agent experiments with new actions. The default setup used a maximum of 1.0 and a decay rate of 0.995. In Experiment C, the minimum exploration rate was increased from 0.01 to 0.02 to allow for more experimentation even in later episodes.</p>
+          <p>
+            The following settings come from my original experiment notes. They
+            describe those experiments, not the current browser demo settings.
+          </p>
+          <p>
+            Exploration settings define how much the agent experiments with new
+            actions. The default setup used a maximum of 1.0 and a decay rate of
+            0.995. In Experiment C, the minimum exploration rate was increased
+            from 0.01 to 0.02 to allow for more experimentation even in later
+            episodes.
+          </p>
         </section>
         <section class="reading-section">
           <h2>Common Challenges in Applying RL to CartPole</h2>
-          <p>Using RL in CartPole presents a few common challenges. One of the biggest is getting the balance right between exploration and exploitation. If the agent explores too much, it takes longer to learn; if it explores too little, it might miss better strategies. Fine-tuning those parameters takes time and experimentation.</p>
-          <p>Another challenge is managing instability during training. The learning rate, discount factor, and even the way rewards are handled can affect how smooth or bumpy learning becomes. It’s easy for an agent to improve quickly at first and then plateau—or even get worse—if the settings aren’t right. Getting solid, consistent performance takes careful adjustment and patience.</p>
+          <p>
+            Using RL in CartPole presents a few common challenges. One of the
+            biggest is getting the balance right between exploration and
+            exploitation. If the agent explores too much, it takes longer to
+            learn; if it explores too little, it might miss better strategies.
+            Fine-tuning those parameters takes time and experimentation.
+          </p>
+          <p>
+            Another challenge is managing instability during training. The
+            learning rate, discount factor, and even the way rewards are handled
+            can affect how smooth or bumpy learning becomes. It’s easy for an
+            agent to improve quickly at first and then plateau—or even get
+            worse—if the settings aren’t right. Getting solid, consistent
+            performance takes careful adjustment and patience.
+          </p>
         </section>
         <h2>Updating Q-Values</h2>
-        <p>The network predicts Q-values for the current state. For a nonterminal transition, its training target is the observed reward plus a discounted estimate of the best next action. For a terminal transition, there is no future-value term. With gamma set to 0.95, future rewards matter but are discounted relative to immediate reward.</p>
+        <p>
+          The network predicts Q-values for the current state. For a nonterminal
+          transition, its training target is the observed reward plus a
+          discounted estimate of the best next action. For a terminal
+          transition, there is no future-value term. With gamma set to 0.95,
+          future rewards matter but are discounted relative to immediate reward.
+        </p>
         <div class="code-window">
-          <div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>dqn-agent.js · default target</strong><span>JAVASCRIPT</span>
-          </div><pre class="code-editor"><code>const nextQ = this.predict(sample.nextState);
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>dqn-agent.js · default target</strong
+            ><span>JAVASCRIPT</span>
+          </div>
+          <pre
+            class="code-editor"
+          ><code>const nextQ = this.predict(sample.nextState);
 const target =
   sample.reward +
-  (sample.terminal ? 0 : this.gamma * Math.max(...nextQ));</code></pre></div>
-        <p>The agent uses its prediction of the next state to improve its estimate of the current state. Its early predictions may be inaccurate because it has not gathered much experience. As training continues, the network updates its Q-values using the outcomes stored in replay memory.</p>
+  (sample.terminal ? 0 : this.gamma * Math.max(...nextQ));</code></pre>
+        </div>
+        <p>
+          The agent uses its prediction of the next state to improve its
+          estimate of the current state. Its early predictions may be inaccurate
+          because it has not gathered much experience. As training continues,
+          the network updates its Q-values using the outcomes stored in replay
+          memory.
+        </p>
         <h2>Training Modes in the Browser Demo</h2>
-        <p>The browser demo defaults to <code>legacy</code> mode to preserve its earlier behavior. It clips temporal-difference error to the range -10 to +10, adjusts the output layer and second hidden layer, and leaves the first hidden layer unchanged. Its target uses the same active network that is being updated. That is not equivalent to end-to-end gradient training of every layer.</p>
-        <p>The separate <code>full-backprop</code> mode updates all layers, uses unique replay samples, and predicts next-state values with a target network synchronized periodically. It is an opt-in source configuration, not a control exposed on the public demo page. This distinction matters when interpreting what the on-screen training actually does.</p>
+        <p>
+          The browser demo defaults to <code>legacy</code> mode to preserve its
+          earlier behavior. It clips temporal-difference error to the range -10
+          to +10, adjusts the output layer and second hidden layer, and leaves
+          the first hidden layer unchanged. Its target uses the same active
+          network that is being updated. That is not equivalent to end-to-end
+          gradient training of every layer.
+        </p>
+        <p>
+          The separate <code>full-backprop</code> mode updates all layers, uses
+          unique replay samples, and predicts next-state values with a target
+          network synchronized periodically. It is an opt-in source
+          configuration, not a control exposed on the public demo page. This
+          distinction matters when interpreting what the on-screen training
+          actually does.
+        </p>
         <h2>Understanding the Training Results</h2>
         <ul>
-          <li><strong>Current score:</strong> the number of physics steps in the active episode.</li>
-          <li><strong>Episode count, average, and best:</strong> completed-episode history, useful for seeing variation rather than treating one strong run as proof.</li>
-          <li><strong>Exploration rate:</strong> the probability of selecting a random action.</li>
-          <li><strong>Replay memory:</strong> how many transitions have been retained.</li>
-          <li><strong>State measurements:</strong> the four observation values; the interface converts pole angle from radians to degrees for display.</li>
+          <li>
+            <strong>Current score:</strong> the number of physics steps in the
+            active episode.
+          </li>
+          <li>
+            <strong>Episode count, average, and best:</strong> completed-episode
+            history, useful for seeing variation rather than treating one strong
+            run as proof.
+          </li>
+          <li>
+            <strong>Exploration rate:</strong> the probability of selecting a
+            random action.
+          </li>
+          <li>
+            <strong>Replay memory:</strong> how many transitions have been
+            retained.
+          </li>
+          <li>
+            <strong>State measurements:</strong> the four observation values;
+            the interface converts pole angle from radians to degrees for
+            display.
+          </li>
         </ul>
-        <p>The chart displays the scores from recent episodes. Higher scores can indicate improvement, but individual results vary because the agent continues to explore and update its predictions. I would compare multiple runs before drawing conclusions about performance.</p>
+        <p>
+          The chart displays the scores from recent episodes. Higher scores can
+          indicate improvement, but individual results vary because the agent
+          continues to explore and update its predictions. I would compare
+          multiple runs before drawing conclusions about performance.
+        </p>
         <h2>Evaluating Performance</h2>
-        <p>To evaluate the agent more reliably, I would repeat training with documented random seeds and consistent episode limits. I would also test the trained agent separately from training and compare the results across several runs instead of using the highest score from one run.</p>
-        <p>CartPole helped me understand how rewards, actions, and training settings affect an RL agent. The browser version makes these parts of the project easier to observe, but doing well in CartPole does not mean the same model will work as well in more complex environments.</p>
+        <p>
+          To evaluate the agent more reliably, I would repeat training with
+          documented random seeds and consistent episode limits. I would also
+          test the trained agent separately from training and compare the
+          results across several runs instead of using the highest score from
+          one run.
+        </p>
+        <p>
+          CartPole helped me understand how rewards, actions, and training
+          settings affect an RL agent. The browser version makes these parts of
+          the project easier to observe, but doing well in CartPole does not
+          mean the same model will work as well in more complex environments.
+        </p>
         <section class="reading-section">
           <h2>References</h2>
-          <p>Bertsekas, D. P., &amp; Tsitsiklis, J. N. (2012). Dynamic programming and optimal control (Vol. 1). Athena Scientific.</p>
-          <p>Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., ... &amp; Hassabis, D. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540), 529–533. https://doi.org/10.1038/nature14236</p>
+          <p>
+            Bertsekas, D. P., &amp; Tsitsiklis, J. N. (2012). Dynamic
+            programming and optimal control (Vol. 1). Athena Scientific.
+          </p>
+          <p>
+            Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J.,
+            Bellemare, M. G., ... &amp; Hassabis, D. (2015). Human-level control
+            through deep reinforcement learning. Nature, 518(7540), 529–533.
+            https://doi.org/10.1038/nature14236
+          </p>
           <p>OpenAI. (2016). OpenAI Gym. https://gym.openai.com/</p>
-          <p>Sutton, R. S., &amp; Barto, A. G. (2018). Reinforcement learning: An introduction (2nd ed.). MIT Press.</p>
+          <p>
+            Sutton, R. S., &amp; Barto, A. G. (2018). Reinforcement learning: An
+            introduction (2nd ed.). MIT Press.
+          </p>
         </section>
         <h2>Related Project Pages</h2>
-        <p>The <a href="./case-study.html">case study</a> describes the browser design, and the <a href="./reinforce-a2c-cartpole.html">REINFORCE and A2C article</a> explains the other reinforcement-learning approaches I studied.</p>
+        <p>
+          The <a href="./case-study.html">case study</a> describes the browser
+          design, and the
+          <a href="./reinforce-a2c-cartpole.html">REINFORCE and A2C article</a>
+          explains the other reinforcement-learning approaches I studied.
+        </p>
       </article>
     </main>
     <footer data-site-footer=""></footer>
     <script defer="" src="./assets/js/offline-shell.js"></script>
   </body>
 </html>
-

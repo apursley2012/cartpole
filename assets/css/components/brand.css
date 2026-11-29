@@ -42,7 +42,6 @@
   overflow: hidden;
 }
 
-
 /* The image replaces the constructed mark; the tile and shadow remain unchanged. */
 .brand-mark .brand-icon-image {
   display: block;
@@ -92,7 +91,7 @@
 .mini-pole i:after,
 .cartpole-icon i:before,
 .cartpole-icon i:after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -29px;
   width: var(--cart-wheel-size);

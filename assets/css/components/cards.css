@@ -70,7 +70,7 @@
 }
 
 .article-card:before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -83,7 +83,7 @@
     var(--lime) 40% 60%,
     var(--violet) 60% 80%,
     var(--yellow) 80%
-    );
+  );
 }
 
 .article-card h1 {
@@ -175,21 +175,19 @@
   background: var(--cyan);
 }
 
-
 /* First button hover color */
 .article-actions a:hover {
-  background: var(--violet); 
+  background: var(--violet);
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
 /* Second button hover color  */
 .article-actions a:nth-child(2):hover {
-  background: var(--coral); 
+  background: var(--coral);
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-
 
 /* 1st button: Cyan at rest, Purple (--violet) on hover */
 html body .article-actions.home-primary-actions a:nth-child(1) {

@@ -11,10 +11,10 @@
   ******************************************************************************
  */                                                                             
 
-import { CartPoleEnvironment } from "./cartpole-env.js";
-import { DQNAgent } from "./dqn-agent.js";
-import { STATE_INDEX } from "./config.js";
-import { createCanvasRenderer } from "./canvas-renderer.js";
+import { CartPoleEnvironment } from './cartpole-env.js';
+import { DQNAgent } from './dqn-agent.js';
+import { STATE_INDEX } from './config.js';
+import { createCanvasRenderer } from './canvas-renderer.js';
 
 const SCORE_HISTORY_LIMIT = 100;
 const TRAINING_LOG_LIMIT = 200;
@@ -51,42 +51,42 @@ function getRequiredElement(id) {
 }
 
 const elements = Object.freeze({
-  canvas: getRequiredElement("cartpoleCanvas"),
-  chart: getRequiredElement("scoreChart"),
-  trainingLog: getRequiredElement("trainingLog"),
-  startButton: getRequiredElement("startBtn"),
-  episodeButton: getRequiredElement("episodeBtn"),
-  pauseButton: getRequiredElement("pauseBtn"),
-  resetButton: getRequiredElement("resetBtn"),
-  clearLogButton: getRequiredElement("clearLogBtn"),
-  agentModeButton: getRequiredElement("agentModeBtn"),
-  manualModeButton: getRequiredElement("manualModeBtn"),
-  leftButton: getRequiredElement("leftBtn"),
-  rightButton: getRequiredElement("rightBtn"),
-  manualControls: getRequiredElement("manualControls"),
-  modeText: getRequiredElement("modeText"),
-  statusText: getRequiredElement("statusText"),
-  episodeCount: getRequiredElement("episodeCount"),
-  scoreValue: getRequiredElement("scoreValue"),
-  averageScore: getRequiredElement("averageScore"),
-  bestScore: getRequiredElement("bestScore"),
-  epsilonValue: getRequiredElement("epsilonValue"),
-  memoryValue: getRequiredElement("memoryValue"),
-  cartPosition: getRequiredElement("cartPosition"),
-  cartVelocity: getRequiredElement("cartVelocity"),
-  poleAngle: getRequiredElement("poleAngle"),
-  poleVelocity: getRequiredElement("poleVelocity"),
-  chartRunCount: getRequiredElement("chartRunCount"),
-  chartDescription: getRequiredElement("chart-description"),
+  canvas: getRequiredElement('cartpoleCanvas'),
+  chart: getRequiredElement('scoreChart'),
+  trainingLog: getRequiredElement('trainingLog'),
+  startButton: getRequiredElement('startBtn'),
+  episodeButton: getRequiredElement('episodeBtn'),
+  pauseButton: getRequiredElement('pauseBtn'),
+  resetButton: getRequiredElement('resetBtn'),
+  clearLogButton: getRequiredElement('clearLogBtn'),
+  agentModeButton: getRequiredElement('agentModeBtn'),
+  manualModeButton: getRequiredElement('manualModeBtn'),
+  leftButton: getRequiredElement('leftBtn'),
+  rightButton: getRequiredElement('rightBtn'),
+  manualControls: getRequiredElement('manualControls'),
+  modeText: getRequiredElement('modeText'),
+  statusText: getRequiredElement('statusText'),
+  episodeCount: getRequiredElement('episodeCount'),
+  scoreValue: getRequiredElement('scoreValue'),
+  averageScore: getRequiredElement('averageScore'),
+  bestScore: getRequiredElement('bestScore'),
+  epsilonValue: getRequiredElement('epsilonValue'),
+  memoryValue: getRequiredElement('memoryValue'),
+  cartPosition: getRequiredElement('cartPosition'),
+  cartVelocity: getRequiredElement('cartVelocity'),
+  poleAngle: getRequiredElement('poleAngle'),
+  poleVelocity: getRequiredElement('poleVelocity'),
+  chartRunCount: getRequiredElement('chartRunCount'),
+  chartDescription: getRequiredElement('chart-description'),
 });
 
 const { drawCartPole, drawChart } = createCanvasRenderer(
   elements.canvas,
-  elements.chart,
+  elements.chart
 );
 
 function log(message) {
-  const item = document.createElement("li");
+  const item = document.createElement('li');
   item.textContent = message;
   elements.trainingLog.prepend(item);
 
@@ -106,14 +106,15 @@ function finishEpisode() {
   }
 
   episode += 1;
-  const average = scores.reduce((total, value) => total + value, 0) / scores.length;
+  const average =
+    scores.reduce((total, value) => total + value, 0) / scores.length;
   elements.chartDescription.textContent =
-    `${episode} completed ${episode === 1 ? "episode" : "episodes"}. ` +
+    `${episode} completed ${episode === 1 ? 'episode' : 'episodes'}. ` +
     `Latest score: ${score}. Average of the last ${scores.length} ` +
-    `${scores.length === 1 ? "score" : "scores"}: ${average.toFixed(1)}.`;
+    `${scores.length === 1 ? 'score' : 'scores'}: ${average.toFixed(1)}.`;
   log(
     `Run ${episode}: exploration ${agent.explorationRate.toFixed(3)}, ` +
-    `score ${score}`,
+      `score ${score}`
   );
 
   state = environment.reset();
@@ -140,7 +141,7 @@ function takeStep(action) {
       action,
       result.reward,
       state,
-      result.terminal,
+      result.terminal
     );
     agent.experienceReplay();
   }
@@ -165,26 +166,37 @@ function updateUI() {
   setText(elements.episodeCount, String(episode));
   setText(elements.scoreValue, String(environment.steps));
   setText(elements.averageScore, average.toFixed(1));
-  setText(elements.bestScore, scores.length > 0 ? String(Math.max(...scores)) : "0");
+  setText(
+    elements.bestScore,
+    scores.length > 0 ? String(Math.max(...scores)) : '0'
+  );
   setText(elements.epsilonValue, agent.explorationRate.toFixed(3));
   setText(elements.memoryValue, agent.memory.length.toLocaleString());
   setText(elements.cartPosition, state[STATE_INDEX.cartPosition].toFixed(3));
   setText(elements.cartVelocity, state[STATE_INDEX.cartVelocity].toFixed(3));
-  setText(elements.poleAngle, `${(
-      state[STATE_INDEX.poleAngle] *
-      180 /
-      Math.PI
-    ).toFixed(2)}°`);
-  setText(elements.poleVelocity, state[STATE_INDEX.poleAngularVelocity].toFixed(3));
-  setText(elements.chartRunCount, `${episode} ${episode === 1 ? "RUN" : "RUNS"}`);
+  setText(
+    elements.poleAngle,
+    `${((state[STATE_INDEX.poleAngle] * 180) / Math.PI).toFixed(2)}°`
+  );
+  setText(
+    elements.poleVelocity,
+    state[STATE_INDEX.poleAngularVelocity].toFixed(3)
+  );
+  setText(
+    elements.chartRunCount,
+    `${episode} ${episode === 1 ? 'RUN' : 'RUNS'}`
+  );
 
-  setText(elements.statusText, running
-      ? "Training"
+  setText(
+    elements.statusText,
+    running
+      ? 'Training'
       : pendingSingleEpisode
-        ? "Running Episode"
+        ? 'Running Episode'
         : manualMode
-          ? "Manual Control"
-          : "Ready");
+          ? 'Manual Control'
+          : 'Ready'
+  );
 }
 
 function loop() {
@@ -213,19 +225,12 @@ function loop() {
 }
 
 function setModeUI() {
-  elements.agentModeButton.classList.toggle("active", !manualMode);
-  elements.manualModeButton.classList.toggle("active", manualMode);
-  elements.agentModeButton.setAttribute(
-    "aria-pressed",
-    String(!manualMode),
-  );
-  elements.manualModeButton.setAttribute(
-    "aria-pressed",
-    String(manualMode),
-  );
+  elements.agentModeButton.classList.toggle('active', !manualMode);
+  elements.manualModeButton.classList.toggle('active', manualMode);
+  elements.agentModeButton.setAttribute('aria-pressed', String(!manualMode));
+  elements.manualModeButton.setAttribute('aria-pressed', String(manualMode));
   elements.manualControls.hidden = !manualMode;
-  elements.modeText.textContent =
-    manualMode ? "Manual Mode" : "AI Agent Mode";
+  elements.modeText.textContent = manualMode ? 'Manual Mode' : 'AI Agent Mode';
 }
 
 function selectAgentMode() {
@@ -233,7 +238,7 @@ function selectAgentMode() {
   running = false;
   pendingSingleEpisode = false;
   setModeUI();
-  log("AI agent mode selected.");
+  log('AI agent mode selected.');
 }
 
 function selectManualMode() {
@@ -242,58 +247,58 @@ function selectManualMode() {
   pendingSingleEpisode = false;
   state = environment.reset();
   setModeUI();
-  log("Manual control selected.");
+  log('Manual control selected.');
 }
 
-elements.startButton.addEventListener("click", () => {
+elements.startButton.addEventListener('click', () => {
   manualMode = false;
   running = true;
   pendingSingleEpisode = false;
   setModeUI();
-  log("Continuous training started.");
+  log('Continuous training started.');
 });
 
-elements.episodeButton.addEventListener("click", () => {
+elements.episodeButton.addEventListener('click', () => {
   manualMode = false;
   running = false;
   pendingSingleEpisode = true;
   setModeUI();
-  log("Running one training episode.");
+  log('Running one training episode.');
 });
 
-elements.pauseButton.addEventListener("click", () => {
+elements.pauseButton.addEventListener('click', () => {
   running = false;
   pendingSingleEpisode = false;
-  log("Simulation paused.");
+  log('Simulation paused.');
 });
 
-elements.resetButton.addEventListener("click", () => {
+elements.resetButton.addEventListener('click', () => {
   running = false;
   pendingSingleEpisode = false;
   episode = 0;
   scores = [];
   lastChartEpisode = -1;
-  elements.chartDescription.textContent = "No completed episodes yet.";
+  elements.chartDescription.textContent = 'No completed episodes yet.';
   agent = new DQNAgent();
   state = environment.reset();
   elements.trainingLog.replaceChildren();
-  log("Simulation reset. The agent is ready.");
+  log('Simulation reset. The agent is ready.');
 });
 
-elements.clearLogButton.addEventListener("click", () => {
+elements.clearLogButton.addEventListener('click', () => {
   elements.trainingLog.replaceChildren();
 });
 
-elements.agentModeButton.addEventListener("click", selectAgentMode);
-elements.manualModeButton.addEventListener("click", selectManualMode);
-elements.leftButton.addEventListener("click", () => {
+elements.agentModeButton.addEventListener('click', selectAgentMode);
+elements.manualModeButton.addEventListener('click', selectManualMode);
+elements.leftButton.addEventListener('click', () => {
   if (manualMode) takeStep(0);
 });
-elements.rightButton.addEventListener("click", () => {
+elements.rightButton.addEventListener('click', () => {
   if (manualMode) takeStep(1);
 });
 
-window.addEventListener("keydown", event => {
+window.addEventListener('keydown', (event) => {
   // Do not hijack arrow keys while users operate other controls or edit text.
   const target = event.target;
   if (
@@ -302,17 +307,17 @@ window.addEventListener("keydown", event => {
     event.ctrlKey ||
     event.metaKey ||
     (target instanceof Element &&
-      target.closest("button, a, input, select, textarea, [contenteditable]"))
+      target.closest('button, a, input, select, textarea, [contenteditable]'))
   ) {
     return;
   }
 
-  if (event.key === "ArrowLeft") {
+  if (event.key === 'ArrowLeft') {
     event.preventDefault();
     takeStep(0);
   }
 
-  if (event.key === "ArrowRight") {
+  if (event.key === 'ArrowRight') {
     event.preventDefault();
     takeStep(1);
   }

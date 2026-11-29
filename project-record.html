@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -13,26 +13,32 @@
 
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta content="Alysha Pursley" name="author">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta content="Review the CartPole implementation record, architecture, configuration, source provenance, engineering decisions, and maintained Python and notebook source." name="description">
+    <meta charset="utf-8" />
+    <meta content="Alysha Pursley" name="author" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="Review the CartPole implementation record, architecture, configuration, source provenance, engineering decisions, and maintained Python and notebook source."
+      name="description"
+    />
     <title>CartPole Development Record | Balance Lab</title>
 
-    <meta content="#171d36" name="theme-color">
-    <meta content="strict-origin-when-cross-origin" name="referrer">
+    <meta content="#171d36" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
 
-    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy">
-    <link rel="stylesheet" href="./assets/css/tokens.css">
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/components/brand.css">
-    <link rel="stylesheet" href="./assets/css/components/content.css">
-    <link rel="stylesheet" href="./assets/css/components/cards.css">
-    <link rel="stylesheet" href="./assets/css/components/header.css">
-    <link rel="stylesheet" href="./assets/css/components/navigation.css">
-    <link rel="stylesheet" href="./assets/css/components/footer.css">
-    <link rel="stylesheet" href="./assets/css/components/accessibility.css">
-    <link rel="stylesheet" href="./assets/css/pages/project-record.css">
+    <meta
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      http-equiv="Content-Security-Policy"
+    />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/components/brand.css" />
+    <link rel="stylesheet" href="./assets/css/components/content.css" />
+    <link rel="stylesheet" href="./assets/css/components/cards.css" />
+    <link rel="stylesheet" href="./assets/css/components/header.css" />
+    <link rel="stylesheet" href="./assets/css/components/navigation.css" />
+    <link rel="stylesheet" href="./assets/css/components/footer.css" />
+    <link rel="stylesheet" href="./assets/css/components/accessibility.css" />
+    <link rel="stylesheet" href="./assets/css/pages/project-record.css" />
   </head>
   <body class="page-project-record">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -56,21 +62,59 @@
       <article class="article-card">
         <p class="eyebrow">Implementation Journal</p>
         <h1>Engineering Notes: The Architecture Behind CartPole Balance Lab</h1>
-        <p class="lead">A source-grounded technical journal covering the two runtimes, training paths, simulation state, interface controls, and implementation trade-offs.</p>
+        <p class="lead">
+          A source-grounded technical journal covering the two runtimes,
+          training paths, simulation state, interface controls, and
+          implementation trade-offs.
+        </p>
         <h2>Two implementations, two different responsibilities</h2>
-        <p>The <code>Original/</code> directory contains the maintained Python script and notebook, with Gymnasium providing the environment and Keras providing the neural network. The repository root contains a separate JavaScript simulation and learning agent for the browser. They share the CartPole problem and core configuration, but they do not share a runtime or identical gradient-update implementation.</p>
-        <p>This separation allows the public website to work without a Python installation while keeping the original training workflow available for inspection. The browser uses external CSS files and prebuilt JavaScript bundles for local opening; the source modules remain separately organized for maintenance.</p>
+        <p>
+          The <code>Original/</code> directory contains the maintained Python
+          script and notebook, with Gymnasium providing the environment and
+          Keras providing the neural network. The repository root contains a
+          separate JavaScript simulation and learning agent for the browser.
+          They share the CartPole problem and core configuration, but they do
+          not share a runtime or identical gradient-update implementation.
+        </p>
+        <p>
+          This separation allows the public website to work without a Python
+          installation while keeping the original training workflow available
+          for inspection. The browser uses external CSS files and prebuilt
+          JavaScript bundles for local opening; the source modules remain
+          separately organized for maintenance.
+        </p>
         <h2>Configuration and network shape</h2>
-        <p>The original Python script and browser defaults both specify four observations, two actions, two 24-unit ReLU hidden layers, gamma 0.95, learning rate 0.001, replay capacity 1,000,000, batch size 20, epsilon 1.0, minimum epsilon 0.01, and decay 0.995. The browser adds a training-mode setting and a target synchronization interval for its opt-in alternative learning path.</p>
-        <div class="code-window"><div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>Original/cartpole.py · configuration</strong><span>PYTHON</span></div><pre class="code-editor"><code>ENV_NAME = &quot;CartPole-v1&quot;
+        <p>
+          The original Python script and browser defaults both specify four
+          observations, two actions, two 24-unit ReLU hidden layers, gamma 0.95,
+          learning rate 0.001, replay capacity 1,000,000, batch size 20, epsilon
+          1.0, minimum epsilon 0.01, and decay 0.995. The browser adds a
+          training-mode setting and a target synchronization interval for its
+          opt-in alternative learning path.
+        </p>
+        <div class="code-window">
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>Original/cartpole.py · configuration</strong
+            ><span>PYTHON</span>
+          </div>
+          <pre class="code-editor"><code>ENV_NAME = &quot;CartPole-v1&quot;
 GAMMA = 0.95
 LEARNING_RATE = 0.001
 MEMORY_SIZE = 1_000_000
 BATCH_SIZE = 20
 EXPLORATION_MAX = 1.0
 EXPLORATION_MIN = 0.01
-EXPLORATION_DECAY = 0.995</code></pre></div>
-        <div class="code-window"><div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>Original/cartpole.py · model</strong><span>PYTHON</span></div><pre class="code-editor"><code>self.model = Sequential(
+EXPLORATION_DECAY = 0.995</code></pre>
+        </div>
+        <div class="code-window">
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>Original/cartpole.py · model</strong><span>PYTHON</span>
+          </div>
+          <pre class="code-editor"><code>self.model = Sequential(
     [
         Input(shape=(observation_space,)),
         Dense(24, activation=&quot;relu&quot;),
@@ -81,10 +125,27 @@ EXPLORATION_DECAY = 0.995</code></pre></div>
 self.model.compile(
     loss=&quot;mse&quot;,
     optimizer=Adam(learning_rate=LEARNING_RATE),
-)</code></pre></div>
+)</code></pre>
+        </div>
         <h2>Python action selection and replay</h2>
-        <p>The Python implementation uses epsilon-greedy action selection and a deque-backed replay memory. It samples 20 distinct experiences with <code>random.sample</code>. Each sampled transition is fitted individually against a target that combines the immediate reward with the maximum predicted value of the next state, unless the transition is terminal.</p>
-        <div class="code-window"><div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>Original/cartpole.py · replay update</strong><span>PYTHON</span></div><pre class="code-editor"><code>batch = random.sample(self.memory, BATCH_SIZE)
+        <p>
+          The Python implementation uses epsilon-greedy action selection and a
+          deque-backed replay memory. It samples 20 distinct experiences with
+          <code>random.sample</code>. Each sampled transition is fitted
+          individually against a target that combines the immediate reward with
+          the maximum predicted value of the next state, unless the transition
+          is terminal.
+        </p>
+        <div class="code-window">
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>Original/cartpole.py · replay update</strong
+            ><span>PYTHON</span>
+          </div>
+          <pre
+            class="code-editor"
+          ><code>batch = random.sample(self.memory, BATCH_SIZE)
 
 for state, action, reward, next_state, terminal in batch:
     q_update = reward
@@ -95,31 +156,112 @@ for state, action, reward, next_state, terminal in batch:
 
     q_values = self.model.predict(state, verbose=0)
     q_values[0][action] = q_update
-    self.model.fit(state, q_values, verbose=0)</code></pre></div>
-        <p>The Python training loop calls replay after nonterminal steps. It also negates the terminal reward before storing the final transition, reflecting the preserved starter training behavior. The script uses Gymnasium’s five-value step result and combines <code>terminated</code> and <code>truncated</code> into a single terminal flag for the loop.</p>
-        <div class="code-window"><div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><strong>Original/cartpole.py · Gymnasium adapter</strong><span>PYTHON</span></div><pre class="code-editor"><code>def reset_environment(env):
+    self.model.fit(state, q_values, verbose=0)</code></pre>
+        </div>
+        <p>
+          The Python training loop calls replay after nonterminal steps. It also
+          negates the terminal reward before storing the final transition,
+          reflecting the preserved starter training behavior. The script uses
+          Gymnasium’s five-value step result and combines
+          <code>terminated</code> and <code>truncated</code> into a single
+          terminal flag for the loop.
+        </p>
+        <div class="code-window">
+          <div class="editor-bar">
+            <span aria-hidden="true" class="window-dots"
+              ><i></i><i></i><i></i></span
+            ><strong>Original/cartpole.py · Gymnasium adapter</strong
+            ><span>PYTHON</span>
+          </div>
+          <pre class="code-editor"><code>def reset_environment(env):
     observation, _info = env.reset()
     return observation
 
 def step_environment(env, action):
     next_state, reward, terminated, truncated, info = env.step(action)
     terminal = terminated or truncated
-    return next_state, reward, terminal, info</code></pre></div>
+    return next_state, reward, terminal, info</code></pre>
+        </div>
         <h2>Browser environment and physics</h2>
-        <p>The browser environment implements CartPole-style equations with explicit Euler integration. It resets the four-value state to small random values, applies a left or right force, and checks the cart-position and pole-angle thresholds. It separately returns physical termination and time-limit truncation, plus the combined terminal flag expected by the agent.</p>
-        <p>The browser applies an early-failure penalty of -1 and otherwise returns +1. Its step count stops at a configured maximum of 500. The UI converts the pole angle to degrees, while the underlying simulation and network use radians.</p>
+        <p>
+          The browser environment implements CartPole-style equations with
+          explicit Euler integration. It resets the four-value state to small
+          random values, applies a left or right force, and checks the
+          cart-position and pole-angle thresholds. It separately returns
+          physical termination and time-limit truncation, plus the combined
+          terminal flag expected by the agent.
+        </p>
+        <p>
+          The browser applies an early-failure penalty of -1 and otherwise
+          returns +1. Its step count stops at a configured maximum of 500. The
+          UI converts the pole angle to degrees, while the underlying simulation
+          and network use radians.
+        </p>
         <h2>Browser agent: compatibility and optional full backpropagation</h2>
-        <p>The JavaScript agent implements dense layers with arrays rather than importing a machine-learning library. The default <code>legacy</code> mode uses clipped temporal-difference errors, with-replacement replay sampling, and updates to the second hidden layer and output layer. The first layer is intentionally not trained in this compatibility path.</p>
-        <p>The opt-in <code>full-backprop</code> mode computes gradients for all layers, samples without replacement, and uses a target network synchronized every 100 training samples by default. It exists in the source code; the public UI creates the default agent and does not expose a training-mode selector.</p>
+        <p>
+          The JavaScript agent implements dense layers with arrays rather than
+          importing a machine-learning library. The default
+          <code>legacy</code> mode uses clipped temporal-difference errors,
+          with-replacement replay sampling, and updates to the second hidden
+          layer and output layer. The first layer is intentionally not trained
+          in this compatibility path.
+        </p>
+        <p>
+          The opt-in <code>full-backprop</code> mode computes gradients for all
+          layers, samples without replacement, and uses a target network
+          synchronized every 100 training samples by default. It exists in the
+          source code; the public UI creates the default agent and does not
+          expose a training-mode selector.
+        </p>
         <h2>Application state and control flow</h2>
-        <p>The application creates the environment and agent, then runs a <code>requestAnimationFrame</code> loop. Continuous mode can advance multiple physics steps per frame; single-episode mode advances one. Each training step records a transition and calls replay when enough experiences are available. A terminal result records the completed score and starts a new episode.</p>
-        <p>The UI reads the current state, agent memory length, epsilon, episode count, and score history rather than storing duplicate values in the DOM. Pause stops automated stepping; reset replaces the agent and clears episode history; clearing the log leaves training metrics intact. Manual controls advance physics without training the agent.</p>
+        <p>
+          The application creates the environment and agent, then runs a
+          <code>requestAnimationFrame</code> loop. Continuous mode can advance
+          multiple physics steps per frame; single-episode mode advances one.
+          Each training step records a transition and calls replay when enough
+          experiences are available. A terminal result records the completed
+          score and starts a new episode.
+        </p>
+        <p>
+          The UI reads the current state, agent memory length, epsilon, episode
+          count, and score history rather than storing duplicate values in the
+          DOM. Pause stops automated stepping; reset replaces the agent and
+          clears episode history; clearing the log leaves training metrics
+          intact. Manual controls advance physics without training the agent.
+        </p>
         <h2>Rendering and accessible interaction</h2>
-        <p>Canvas draws the cart, pole, track, and score history. HTML presents the buttons, numeric metrics, mode status, and training log. The mode buttons use <code>aria-pressed</code> and the manual controls are hidden outside manual mode. Arrow keys can apply manual forces unless focus is on an interactive or editable element.</p>
-        <p>The site also includes semantic page structure, a skip link, and external shared and page-specific CSS. These are concrete accessibility measures, not a claim that the entire experience has passed a formal accessibility audit.</p>
+        <p>
+          Canvas draws the cart, pole, track, and score history. HTML presents
+          the buttons, numeric metrics, mode status, and training log. The mode
+          buttons use <code>aria-pressed</code> and the manual controls are
+          hidden outside manual mode. Arrow keys can apply manual forces unless
+          focus is on an interactive or editable element.
+        </p>
+        <p>
+          The site also includes semantic page structure, a skip link, and
+          external shared and page-specific CSS. These are concrete
+          accessibility measures, not a claim that the entire experience has
+          passed a formal accessibility audit.
+        </p>
         <h2>Verification boundaries and source lineage</h2>
-        <p>Static source checks, local-link checks, JavaScript syntax validation, and bundle reproducibility can verify important engineering properties. They do not substitute for browser interaction testing, Python dependency/runtime testing, or repeated reinforcement-learning evaluations. Performance and accessibility claims should be made only when supported by the corresponding evidence.</p>
-        <p>The original DQN starter lineage and CartPole physics sources are documented in <a href="./THIRD_PARTY_NOTICES.md"><code>THIRD_PARTY_NOTICES.md</code></a>. For the product-level rationale, read the <a href="./case-study.html">case study</a>; for a step-by-step explanation of training, read the <a href="./dqn-cartpole.html">DQN article</a>.</p>
+        <p>
+          Static source checks, local-link checks, JavaScript syntax validation,
+          and bundle reproducibility can verify important engineering
+          properties. They do not substitute for browser interaction testing,
+          Python dependency/runtime testing, or repeated reinforcement-learning
+          evaluations. Performance and accessibility claims should be made only
+          when supported by the corresponding evidence.
+        </p>
+        <p>
+          The original DQN starter lineage and CartPole physics sources are
+          documented in
+          <a href="./THIRD_PARTY_NOTICES.md"
+            ><code>THIRD_PARTY_NOTICES.md</code></a
+          >. For the product-level rationale, read the
+          <a href="./case-study.html">case study</a>; for a step-by-step
+          explanation of training, read the
+          <a href="./dqn-cartpole.html">DQN article</a>.
+        </p>
       </article>
     </main>
     <footer data-site-footer=""></footer>

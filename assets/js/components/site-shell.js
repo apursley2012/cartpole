@@ -10,8 +10,8 @@
   ******************************************************************************
  */                                                                             
 
-import { renderFooter } from "./site-footer.js";
-import { renderHeader } from "./site-header.js";
+import { renderFooter } from './site-footer.js';
+import { renderHeader } from './site-header.js';
 
 renderHeader();
 renderFooter();

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -13,26 +13,32 @@
 
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta content="Alysha Pursley" name="author">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta content="Explore an interactive CartPole Deep Q-Learning demo, inspect agent state and training behavior, and read the technical case study and development record." name="description">
+    <meta charset="utf-8" />
+    <meta content="Alysha Pursley" name="author" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="Explore an interactive CartPole Deep Q-Learning demo, inspect agent state and training behavior, and read the technical case study and development record."
+      name="description"
+    />
     <title>Live CartPole DQN Demo | Balance Lab</title>
 
-    <meta content="#171d36" name="theme-color">
-    <meta content="strict-origin-when-cross-origin" name="referrer">
+    <meta content="#171d36" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
 
-    <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy">
-    <link rel="stylesheet" href="./assets/css/tokens.css">
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/components/brand.css">
-    <link rel="stylesheet" href="./assets/css/components/content.css">
-    <link rel="stylesheet" href="./assets/css/components/cards.css">
-    <link rel="stylesheet" href="./assets/css/components/header.css">
-    <link rel="stylesheet" href="./assets/css/components/navigation.css">
-    <link rel="stylesheet" href="./assets/css/components/footer.css">
-    <link rel="stylesheet" href="./assets/css/components/accessibility.css">
-    <link rel="stylesheet" href="./assets/css/pages/demo.css?v=20261122">
+    <meta
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      http-equiv="Content-Security-Policy"
+    />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/components/brand.css" />
+    <link rel="stylesheet" href="./assets/css/components/content.css" />
+    <link rel="stylesheet" href="./assets/css/components/cards.css" />
+    <link rel="stylesheet" href="./assets/css/components/header.css" />
+    <link rel="stylesheet" href="./assets/css/components/navigation.css" />
+    <link rel="stylesheet" href="./assets/css/components/footer.css" />
+    <link rel="stylesheet" href="./assets/css/components/accessibility.css" />
+    <link rel="stylesheet" href="./assets/css/pages/demo.css?v=20261122" />
   </head>
   <body class="demo-page page-live-demo">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -66,9 +72,10 @@
             is a moving target.
           </h1>
           <p class="hero-text">
-            I built this CartPole-v1 browser experience to make the agent’s decisions
-            visible. Watch it read four changing state values, choose a direction, learn
-            from stored experience, and improve as it completes more episodes.
+            I built this CartPole-v1 browser experience to make the agent’s
+            decisions visible. Watch it read four changing state values, choose
+            a direction, learn from stored experience, and improve as it
+            completes more episodes.
           </p>
           <div class="hero-actions">
             <button class="primary-cta" id="startBtn" type="button">
@@ -141,10 +148,20 @@
             </div>
           </div>
           <div aria-label="Control mode" class="mode-switch" role="group">
-            <button aria-pressed="true" class="mode active" id="agentModeBtn" type="button">
+            <button
+              aria-pressed="true"
+              class="mode active"
+              id="agentModeBtn"
+              type="button"
+            >
               AI Agent
             </button>
-            <button aria-pressed="false" class="mode" id="manualModeBtn" type="button">
+            <button
+              aria-pressed="false"
+              class="mode"
+              id="manualModeBtn"
+              type="button"
+            >
               Manual Control
             </button>
           </div>
@@ -165,10 +182,22 @@
             <i></i>
             <span>−12°</span>
           </aside>
-          <p class="sr-only" id="simulation-description">The cart and pole move as the simulation runs. The current position, velocity, pole angle, and angular velocity are reported as text below the canvas.</p>
+          <p class="sr-only" id="simulation-description">
+            The cart and pole move as the simulation runs. The current position,
+            velocity, pole angle, and angular velocity are reported as text
+            below the canvas.
+          </p>
           <div class="canvas-frame">
             <h2 class="sr-only" id="stage-title">CartPole simulation</h2>
-            <canvas aria-labelledby="stage-title" aria-describedby="simulation-description" class="cartpole-canvas" height="520" id="cartpoleCanvas" role="img" width="920">
+            <canvas
+              aria-labelledby="stage-title"
+              aria-describedby="simulation-description"
+              class="cartpole-canvas"
+              height="520"
+              id="cartpoleCanvas"
+              role="img"
+              width="920"
+            >
               Your browser does not support canvas.
             </canvas>
             <div class="canvas-corner top-left"></div>
@@ -219,9 +248,9 @@
           </p>
           <h2>Run it. Pause it. Push it off balance.</h2>
           <p>
-            Switch between the learning agent and manual control, then follow the four
-            live state values to see how every left or right movement affects the
-            system.
+            Switch between the learning agent and manual control, then follow
+            the four live state values to see how every left or right movement
+            affects the system.
           </p>
         </div>
         <div class="command-panel">
@@ -243,7 +272,10 @@
             </button>
           </div>
           <div class="manual-controls" hidden="" id="manualControls">
-            <p>Manual input is active. Use the arrow keys or press either force control.</p>
+            <p>
+              Manual input is active. Use the arrow keys or press either force
+              control.
+            </p>
             <div>
               <button id="leftBtn" type="button">← Apply Left Force</button>
               <button id="rightBtn" type="button">Apply Right Force →</button>
@@ -321,10 +353,24 @@
             </div>
             <span class="goal-chip">GOAL // 195 AVG</span>
           </header>
-          <canvas aria-label="Episode score history chart" aria-describedby="chart-description" height="300" id="scoreChart" width="900">
+          <canvas
+            aria-label="Episode score history chart"
+            aria-describedby="chart-description"
+            height="300"
+            id="scoreChart"
+            width="900"
+          >
             Your browser does not support canvas.
           </canvas>
-          <p class="sr-only" id="chart-description" role="status" aria-live="polite" aria-atomic="true">No completed episodes yet.</p>
+          <p
+            class="sr-only"
+            id="chart-description"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            No completed episodes yet.
+          </p>
           <footer class="chart-footer">
             <span id="chartRunCount">0 RUNS</span>
             <i></i>

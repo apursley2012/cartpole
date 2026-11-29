@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -11,88 +11,140 @@
   ******************************************************************************
 -->
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="Alysha Pursley" name="author" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="Articles about the CartPole project, Deep Q-Learning, REINFORCE, A2C, and algorithm pseudocode."
+      name="description"
+    />
+    <title>CartPole Articles | CartPole Balance Lab</title>
+    <meta content="#171d36" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+    <meta content="Alysha Pursley" property="article:author" />
+    <meta
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      http-equiv="Content-Security-Policy"
+    />
+    <link href="./assets/css/tokens.css" rel="stylesheet" />
+    <link href="./assets/css/base.css" rel="stylesheet" />
+    <link href="./assets/css/components/brand.css" rel="stylesheet" />
+    <link
+      href="./assets/css/components/content.css?v=20261122"
+      rel="stylesheet"
+    />
+    <link href="./assets/css/components/cards.css" rel="stylesheet" />
+    <link href="./assets/css/components/header.css" rel="stylesheet" />
+    <link href="./assets/css/components/navigation.css" rel="stylesheet" />
+    <link href="./assets/css/components/footer.css" rel="stylesheet" />
+    <link href="./assets/css/components/accessibility.css" rel="stylesheet" />
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta content="Alysha Pursley" name="author" />
-  <meta content="width=device-width,initial-scale=1" name="viewport" />
-  <meta content="Articles about the CartPole project, Deep Q-Learning, REINFORCE, A2C, and algorithm pseudocode." name="description" />
-  <title>CartPole Articles | CartPole Balance Lab</title>
-  <meta content="#171d36" name="theme-color" />
-  <meta content="strict-origin-when-cross-origin" name="referrer" />
-  <meta content="Alysha Pursley" property="article:author" />
-  <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy" />
-  <link href="./assets/css/tokens.css" rel="stylesheet" />
-  <link href="./assets/css/base.css" rel="stylesheet" />
-  <link href="./assets/css/components/brand.css" rel="stylesheet" />
-  <link href="./assets/css/components/content.css?v=20261122" rel="stylesheet" />
-  <link href="./assets/css/components/cards.css" rel="stylesheet" />
-  <link href="./assets/css/components/header.css" rel="stylesheet" />
-  <link href="./assets/css/components/navigation.css" rel="stylesheet" />
-  <link href="./assets/css/components/footer.css" rel="stylesheet" />
-  <link href="./assets/css/components/accessibility.css" rel="stylesheet" />
-</head>
-
-<body class="page-technical-article">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header data-site-header="">
-    <noscript>
-      <nav aria-label="Primary navigation fallback">
-        <a href="./index.html">Home</a>
-        <a href="./demo.html">Live Demo</a>
-        <a href="./case-study.html">Case Study</a>
-        <a href="./articles.html">Articles</a>
-        <a href="./project-record.html">Development Record</a>
-      </nav>
-    </noscript>
-  </header>
-  <main class="article-shell" id="main-content" tabindex="-1">
-    <section aria-labelledby="articles-title" class="article-card article-directory">
-      <p class="eyebrow">CartPole / Reading Library</p>
-      <h1 id="articles-title">CartPole Articles</h1>
-      <p>These articles explain reinforcement learning concepts in the CartPole problem, including Deep Q-Learning, REINFORCE, A2C, and the algorithms’ pseudocode. The discussions draw on the original Python implementation and the browser project.</p>
-      <div class="reading-directory-heading">
-        <p class="eyebrow">Articles</p>
-        <p class="reading-count">3 articles</p>
-      </div>
-      <div class="reading-grid">
-        <article class="reading-tile config-yellow">
-          <div class="reading-tile-top"><span aria-hidden="true" class="reading-number">01</span>
-            <p class="eyebrow">Deep Q-Learning</p>
-          </div>
-          <h2><a href="./dqn-cartpole.html">Deep Q-Learning in the CartPole Problem</a></h2>
-          <p>This article explains the CartPole environment, how the DQN learns, and how exploration and experience replay affect training.</p>
-          <a class="reading-link" href="./dqn-cartpole.html">Read article <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="reading-tile config-violet">
-          <div class="reading-tile-top"><span aria-hidden="true" class="reading-number">02</span>
-            <p class="eyebrow">Algorithm Comparison</p>
-          </div>
-          <h2><a href="./reinforce-a2c-cartpole.html">Understanding REINFORCE and A2C in the CartPole Problem</a></h2>
-          <p>A comparison of DQN, REINFORCE, and A2C, including how each algorithm learns and updates its policy or value estimates.</p>
-          <a class="reading-link" href="./reinforce-a2c-cartpole.html">Read article <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="reading-tile config-coral">
-          <div class="reading-tile-top"><span aria-hidden="true" class="reading-number">03</span>
-            <p class="eyebrow">Pseudocode</p>
-          </div>
-          <h2><a href="./policy-gradient-pseudocode.html">REINFORCE and A2C Algorithm Pseudocode</a></h2>
-          <p>An explanation of the REINFORCE and A2C pseudocode, including episode returns and updates to the actor and critic.</p>
-          <a class="reading-link" href="./policy-gradient-pseudocode.html">Read article <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <aside aria-label="About these articles" class="reading-directory-note">
-        <div>
-          <p class="eyebrow">A note on the project</p>
-          <h2>About this project</h2>
+  <body class="page-technical-article">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header data-site-header="">
+      <noscript>
+        <nav aria-label="Primary navigation fallback">
+          <a href="./index.html">Home</a>
+          <a href="./demo.html">Live Demo</a>
+          <a href="./case-study.html">Case Study</a>
+          <a href="./articles.html">Articles</a>
+          <a href="./project-record.html">Development Record</a>
+        </nav>
+      </noscript>
+    </header>
+    <main class="article-shell" id="main-content" tabindex="-1">
+      <section
+        aria-labelledby="articles-title"
+        class="article-card article-directory"
+      >
+        <p class="eyebrow">CartPole / Reading Library</p>
+        <h1 id="articles-title">CartPole Articles</h1>
+        <p>
+          These articles explain reinforcement learning concepts in the CartPole
+          problem, including Deep Q-Learning, REINFORCE, A2C, and the
+          algorithms’ pseudocode. The discussions draw on the original Python
+          implementation and the browser project.
+        </p>
+        <div class="reading-directory-heading">
+          <p class="eyebrow">Articles</p>
+          <p class="reading-count">3 articles</p>
         </div>
-        <p>The original Python project and browser demo use DQN. REINFORCE and A2C are discussed as alternative algorithms; neither is implemented in the browser demo.</p>
-      </aside>
-      <nav aria-label="More about CartPole" class="article-actions"><a href="./case-study.html">Read the case study ↗</a><a href="./demo.html">Open the live demo ↗</a></nav>
-    </section>
-  </main>
-  <footer data-site-footer=""></footer>
-  <script defer="" src="./assets/js/offline-shell.js"></script>
-</body>
-
+        <div class="reading-grid">
+          <article class="reading-tile config-yellow">
+            <div class="reading-tile-top">
+              <span aria-hidden="true" class="reading-number">01</span>
+              <p class="eyebrow">Deep Q-Learning</p>
+            </div>
+            <h2>
+              <a href="./dqn-cartpole.html"
+                >Deep Q-Learning in the CartPole Problem</a
+              >
+            </h2>
+            <p>
+              This article explains the CartPole environment, how the DQN
+              learns, and how exploration and experience replay affect training.
+            </p>
+            <a class="reading-link" href="./dqn-cartpole.html"
+              >Read article <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="reading-tile config-violet">
+            <div class="reading-tile-top">
+              <span aria-hidden="true" class="reading-number">02</span>
+              <p class="eyebrow">Algorithm Comparison</p>
+            </div>
+            <h2>
+              <a href="./reinforce-a2c-cartpole.html"
+                >Understanding REINFORCE and A2C in the CartPole Problem</a
+              >
+            </h2>
+            <p>
+              A comparison of DQN, REINFORCE, and A2C, including how each
+              algorithm learns and updates its policy or value estimates.
+            </p>
+            <a class="reading-link" href="./reinforce-a2c-cartpole.html"
+              >Read article <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="reading-tile config-coral">
+            <div class="reading-tile-top">
+              <span aria-hidden="true" class="reading-number">03</span>
+              <p class="eyebrow">Pseudocode</p>
+            </div>
+            <h2>
+              <a href="./policy-gradient-pseudocode.html"
+                >REINFORCE and A2C Algorithm Pseudocode</a
+              >
+            </h2>
+            <p>
+              An explanation of the REINFORCE and A2C pseudocode, including
+              episode returns and updates to the actor and critic.
+            </p>
+            <a class="reading-link" href="./policy-gradient-pseudocode.html"
+              >Read article <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+        <aside aria-label="About these articles" class="reading-directory-note">
+          <div>
+            <p class="eyebrow">A note on the project</p>
+            <h2>About this project</h2>
+          </div>
+          <p>
+            The original Python project and browser demo use DQN. REINFORCE and
+            A2C are discussed as alternative algorithms; neither is implemented
+            in the browser demo.
+          </p>
+        </aside>
+        <nav aria-label="More about CartPole" class="article-actions">
+          <a href="./case-study.html">Read the case study ↗</a
+          ><a href="./demo.html">Open the live demo ↗</a>
+        </nav>
+      </section>
+    </main>
+    <footer data-site-footer=""></footer>
+    <script defer="" src="./assets/js/offline-shell.js"></script>
+  </body>
 </html>

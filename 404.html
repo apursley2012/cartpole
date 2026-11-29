@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--                                                                            
   ******************************************************************************
  * CartPole Balance Lab                                                        *
@@ -13,53 +13,73 @@
 
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="author" content="Alysha Pursley">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Page not found on the CartPole Balance Lab website. Return to the homepage or explore the interactive demo.">
-    <meta name="theme-color" content="#171d36">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHRknpjt35TZSBebogsR0ZtZ/nehm7yO8IU0ux+qlQE='; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta charset="utf-8" />
+    <meta name="author" content="Alysha Pursley" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Page not found on the CartPole Balance Lab website. Return to the homepage or explore the interactive demo."
+    />
+    <meta name="theme-color" content="#171d36" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-NHRknpjt35TZSBebogsR0ZtZ/nehm7yO8IU0ux+qlQE='; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <title>Page Not Found | CartPole Balance Lab</title>
 
-    <script>(() => {
-      // GitHub Pages project sites are hosted one path segment below github.io.
-      const segments = location.pathname.split("/").filter(Boolean);
-      const currentDirectoryDepth = segments.length - (location.pathname.endsWith("/") ? 0 : 1);
-      const siteRootDepth = location.hostname.endsWith(".github.io") ? 1 : 0;
-      const levelsUp = Math.max(0, currentDirectoryDepth - siteRootDepth);
-      const base = document.createElement("base");
-      base.href = levelsUp ? "../".repeat(levelsUp) : "./";
-      document.head.append(base);
+    <script>
+      (() => {
+        // GitHub Pages project sites are hosted one path segment below github.io.
+        const segments = location.pathname.split('/').filter(Boolean);
+        const currentDirectoryDepth =
+          segments.length - (location.pathname.endsWith('/') ? 0 : 1);
+        const siteRootDepth = location.hostname.endsWith('.github.io') ? 1 : 0;
+        const levelsUp = Math.max(0, currentDirectoryDepth - siteRootDepth);
+        const base = document.createElement('base');
+        base.href = levelsUp ? '../'.repeat(levelsUp) : './';
+        document.head.append(base);
 
-      // A base element changes fragment resolution; keep the skip link local.
-      document.addEventListener("DOMContentLoaded", () => {
-        document.querySelector(".skip-link")?.addEventListener("click", (event) => {
-          event.preventDefault();
-          document.getElementById("main-content")?.focus();
+        // A base element changes fragment resolution; keep the skip link local.
+        document.addEventListener('DOMContentLoaded', () => {
+          document
+            .querySelector('.skip-link')
+            ?.addEventListener('click', (event) => {
+              event.preventDefault();
+              document.getElementById('main-content')?.focus();
+            });
         });
-      });
-    })();</script>
+      })();
+    </script>
 
-    <link rel="stylesheet" href="assets/css/tokens.css">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/components/brand.css">
-    <link rel="stylesheet" href="assets/css/components/content.css">
-    <link rel="stylesheet" href="assets/css/components/cards.css">
-    <link rel="stylesheet" href="assets/css/components/header.css">
-    <link rel="stylesheet" href="assets/css/components/navigation.css">
-    <link rel="stylesheet" href="assets/css/components/footer.css">
-    <link rel="stylesheet" href="assets/css/components/accessibility.css">
-    <link rel="stylesheet" href="assets/css/pages/not-found.css">
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components/brand.css" />
+    <link rel="stylesheet" href="assets/css/components/content.css" />
+    <link rel="stylesheet" href="assets/css/components/cards.css" />
+    <link rel="stylesheet" href="assets/css/components/header.css" />
+    <link rel="stylesheet" href="assets/css/components/navigation.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/components/accessibility.css" />
+    <link rel="stylesheet" href="assets/css/pages/not-found.css" />
   </head>
   <body class="fallback-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header fallback-header">
       <a class="brand" href="./index.html">
         <span class="brand-mark" aria-hidden="true">
-          <img class="brand-icon-image" src="./assets/images/cartpole-logo.png?v=original-selected" alt="" width="48" height="48">
+          <img
+            class="brand-icon-image"
+            src="./assets/images/cartpole-logo.png?v=original-selected"
+            alt=""
+            width="48"
+            height="48"
+          />
         </span>
-        <span><small>Interactive Reinforcement Learning</small>CartPole // Balance Lab</span>
+        <span
+          ><small>Interactive Reinforcement Learning</small>CartPole // Balance
+          Lab</span
+        >
       </a>
       <nav aria-label="Primary navigation">
         <a href="./index.html">Home</a>
@@ -73,16 +93,28 @@
       <article class="article-card">
         <p class="eyebrow">404 / Page Not Found</p>
         <h1>This page isn't here.</h1>
-        <p class="lead">The address may have changed, or the page may no longer exist. The CartPole project is still available from the links below.</p>
+        <p class="lead">
+          The address may have changed, or the page may no longer exist. The
+          CartPole project is still available from the links below.
+        </p>
         <nav class="article-actions" aria-label="Continue exploring">
           <a href="./index.html">Return Home ↗</a>
           <a href="./demo.html">Open Live Demo ↗</a>
           <a href="./case-study.html">Read Case Study ↗</a>
         </nav>
         <h2>Looking for the project details?</h2>
-        <p>Visit the <a href="./dqn-cartpole.html">DQN article</a> for an explanation of the learning algorithm, or the <a href="./project-record.html">development record</a> for implementation details.</p>
+        <p>
+          Visit the <a href="./dqn-cartpole.html">DQN article</a> for an
+          explanation of the learning algorithm, or the
+          <a href="./project-record.html">development record</a> for
+          implementation details.
+        </p>
       </article>
     </main>
-    <footer class="fallback-footer">CartPole Balance Lab · <a href="./legal.html">Legal</a> · <a href="./privacy.html">Privacy</a> · <a href="./accessibility.html">Accessibility</a></footer>
+    <footer class="fallback-footer">
+      CartPole Balance Lab · <a href="./legal.html">Legal</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./accessibility.html">Accessibility</a>
+    </footer>
   </body>
 </html>

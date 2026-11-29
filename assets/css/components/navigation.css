@@ -41,7 +41,7 @@
   box-shadow: var(--hard-shadow-xs);
 }
 
-.site-header nav a[aria-current="page"] {
+.site-header nav a[aria-current='page'] {
   color: var(--ink);
   border-color: var(--ink);
   background: var(--coral);
@@ -91,7 +91,7 @@
     gap: 0.45rem;
     width: 100%;
   }
-  .site-header nav[data-open="true"],
+  .site-header nav[data-open='true'],
   .site-header noscript nav {
     display: grid;
   }
